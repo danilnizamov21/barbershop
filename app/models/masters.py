@@ -10,3 +10,4 @@ class Master(Base):
     schedule = Column(Integer)
 
     master_service = relationship("MastersServices", backref="masters", cascade="all, delete-orphan")
+    schedules = relationship("Schedules", backref="masters", cascade="all, delete-orphan")
