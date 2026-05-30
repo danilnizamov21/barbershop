@@ -42,6 +42,6 @@ def get_booking(date: str, id_master: int, sf: SchedulesFunctions = Depends()):
     return sf.get_appointments(date, id_master)
 
 @router.get("/get_free_slots")
-def get_free_slots(id_master: int,date:str, id_service: int, sf: SchedulesFunctions = Depends()):
-    return sf.get_free_slots(id_master, date, id_service)  
+def get_free_slots(id_master: int,date:str, id_service: int, weekday: str, sf: SchedulesFunctions = Depends()):
+    return sf.get_free_slots(id_master, date, id_service, weekday)  
 

@@ -90,30 +90,30 @@ class SchedulesFunctions:
             Books.id_master == id_master
         ).all()
 
-        # Список занятых интервалов
+        
         busy_slots = []
         
         for appointment in appointments:
-            # Получаем услугу
+            
             service = self.session.query(Services).filter(Services.id == appointment.id_service).first()
             
-            # Получаем настройки мастера для этой услуги
+            
             master_service = self.session.query(MastersServices).filter(
                 MastersServices.id_master == appointment.id_master,
                 MastersServices.id_service == appointment.id_service
             ).first()
             
             if service and master_service:
-                # Общая длительность в минутах
+                
                 total_minutes = service.lead_time + master_service.time
                 
                 # Время начала
                 start = appointment.date_time
                 
-                # Время окончания = начало + длительность
+                
                 end = start + timedelta(minutes=total_minutes) # type: ignore
                 
-                # Добавляем интервал в список
+                
                 busy_slots.append({
                     "start": start,
                     "end": end,
@@ -122,16 +122,71 @@ class SchedulesFunctions:
                     "duration": total_minutes
                 })
         
-        # Сортируем по времени начала
+        
         busy_slots.sort(key=lambda x: x["start"])
         
         return busy_slots
     
-    def get_free_slots(self,id_master,date, id_service):
-        slots = []
+    def get_free_slots(self,id_master,date, id_service, weekday):
+        service_time = self.session.query(Services).filter(Services.id==id_service).first().lead_time
+        added_time = self.session.query(MastersServices).filter(MastersServices.id_master==id_master, MastersServices.id_service==id_service).first().time
+        current_schedule = self.session.query(Schedules).filter(Schedules.id_master==id_master, Schedules.weekday==weekday).first()
+        day = datetime.strptime(date, "%Y-%m-%d").date()
+        time_required = service_time + added_time
+        free_slots = []
+
         get_appointments = self.get_appointments(date, id_master)
-        start_end_time = self.session.query(Schedules).filter(Schedules.id_master==id_master).first()
-        start_time = start_end_time.start
-        end_time = start_end_time.end
-         
-        return start_time, end_time
+        if not get_appointments:
+            current_start = datetime.combine(day, current_schedule.start)
+            current_end = datetime.combine(day, current_schedule.end)
+            while current_start  + timedelta(minutes=time_required) <= current_end:
+                free_slots.append({
+                    "start": current_start,
+                    "end": current_start + timedelta(minutes=time_required),
+                    "start_str": current_start.strftime("%H:%M"),
+                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
+                })
+                current_start += timedelta(minutes=time_required) 
+            return free_slots
+        
+        first_appointment = get_appointments[0]
+        if first_appointment["start"] > datetime.combine(day, current_schedule.start):
+            current_start  =datetime.combine(day, current_schedule.start)
+            current_end = first_appointment["end"]
+            while current_start + timedelta(minutes=time_required) <= current_end:
+                free_slots.append({
+                    "start": current_start,
+                    "end": current_start + timedelta(minutes=time_required),
+                    "start_str": current_start.strftime("%H:%M"),
+                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
+                })
+                current_start += timedelta(minutes=time_required)  
+        
+        for i in range(len(get_appointments) - 1):
+            current_appointment_end = datetime.combine(day, get_appointments[i]["end"])
+            next_appointment_start = datetime.combine(day, get_appointments[i + 1]["start"])
+            
+            current_start = current_appointment_end
+            while current_start + timedelta(minutes=time_required) <= next_appointment_start:
+                free_slots.append({
+                    "start": current_start.time(),
+                    "end": (current_start + timedelta(minutes=time_required)).time(),
+                    "start_str": current_start.strftime("%H:%M"),
+                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
+                })
+                current_start += timedelta(minutes=time_required)
+        last_appointment = get_appointments[-1]
+        if last_appointment["end"] < datetime.combine(day, current_schedule.end):
+            current_start = last_appointment["end"]
+            current_end = datetime.combine(day, current_schedule.end)
+            while current_start + timedelta(minutes=time_required) <= current_end:
+                free_slots.append({
+                    "start": current_start,
+                    "end": current_start + timedelta(minutes=time_required),
+                    "start_str": current_start.strftime("%H:%M"),
+                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
+                })
+                current_start += timedelta(minutes=time_required)
+        print(get_appointments)
+        print(free_slots)
+        return free_slots
