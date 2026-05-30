@@ -1,5 +1,5 @@
 from app.core.session import Base
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String,Time
 
 class Services(Base):
     __tablename__ = "services"

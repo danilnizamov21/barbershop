@@ -1,9 +1,12 @@
+from datetime import date, datetime, timedelta
+
 from fastapi import Depends
 from sqlalchemy.orm import Session
 from app.core.get_db import get_database
 from app.models.books import Books
 from app.models.masters import Master
 from app.models.masters_service import MastersServices
+from app.models.schedules import Schedules
 from app.models.service import Services
 from app.schemas.book import Create_Book
 from app.schemas.services import MastersWithService, ServicesFromMaster
@@ -48,6 +51,7 @@ class BookingFunctions:
 
         return result
     
+
     def create_booking(self, payload: Create_Book):
 
         new_booking = Books(
@@ -63,3 +67,71 @@ class BookingFunctions:
         self.session.add(new_booking)
         self.session.commit()
         return new_booking
+    
+    
+
+class SchedulesFunctions:
+    def __init__(self, session: Session = Depends(get_database)):
+        self.session = session
+
+    def get_appointments(self, date, id_master):
+        
+        if isinstance(date, str):
+            target_date = datetime.strptime(date, "%Y-%m-%d").date()
+        else:
+            target_date = date
+        
+        start_of_day = datetime.combine(target_date, datetime.min.time())  
+        end_of_day = datetime.combine(target_date, datetime.max.time())    
+        
+        appointments = self.session.query(Books).filter(
+            Books.date_time >= start_of_day,
+            Books.date_time <= end_of_day,
+            Books.id_master == id_master
+        ).all()
+
+        # Список занятых интервалов
+        busy_slots = []
+        
+        for appointment in appointments:
+            # Получаем услугу
+            service = self.session.query(Services).filter(Services.id == appointment.id_service).first()
+            
+            # Получаем настройки мастера для этой услуги
+            master_service = self.session.query(MastersServices).filter(
+                MastersServices.id_master == appointment.id_master,
+                MastersServices.id_service == appointment.id_service
+            ).first()
+            
+            if service and master_service:
+                # Общая длительность в минутах
+                total_minutes = service.lead_time + master_service.time
+                
+                # Время начала
+                start = appointment.date_time
+                
+                # Время окончания = начало + длительность
+                end = start + timedelta(minutes=total_minutes) # type: ignore
+                
+                # Добавляем интервал в список
+                busy_slots.append({
+                    "start": start,
+                    "end": end,
+                    "start_str": start.strftime("%H:%M"),
+                    "end_str": end.strftime("%H:%M"),
+                    "duration": total_minutes
+                })
+        
+        # Сортируем по времени начала
+        busy_slots.sort(key=lambda x: x["start"])
+        
+        return busy_slots
+    
+    def get_free_slots(self,id_master,date, id_service):
+        slots = []
+        get_appointments = self.get_appointments(date, id_master)
+        start_end_time = self.session.query(Schedules).filter(Schedules.id_master==id_master).first()
+        start_time = start_end_time.start
+        end_time = start_end_time.end
+         
+        return start_time, end_time

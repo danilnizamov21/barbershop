@@ -1,6 +1,4 @@
 
-import datetime
-
 from app.core.session import Base
 from sqlalchemy import Column, ForeignKey, Integer, String,Time
 
