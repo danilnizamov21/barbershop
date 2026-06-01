@@ -106,8 +106,6 @@ class SchedulesFunctions:
             if service and master_service:
                 
                 total_minutes = service.lead_time + master_service.time
-                
-                # Время начала
                 start = appointment.date_time
                 
                 
@@ -163,8 +161,8 @@ class SchedulesFunctions:
                 current_start += timedelta(minutes=time_required)  
         
         for i in range(len(get_appointments) - 1):
-            current_appointment_end = datetime.combine(day, get_appointments[i]["end"])
-            next_appointment_start = datetime.combine(day, get_appointments[i + 1]["start"])
+            current_appointment_end = get_appointments[i]["end"]
+            next_appointment_start = get_appointments[i + 1]["start"]
             
             current_start = current_appointment_end
             while current_start + timedelta(minutes=time_required) <= next_appointment_start:

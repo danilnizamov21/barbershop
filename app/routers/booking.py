@@ -37,9 +37,6 @@ def book(payload: Create_Book, bf:BookingFunctions=Depends()):
     )
     return {"message": "Бронирование успешно создано", "booking": new_booking}
     
-@router.get("/get_bookings")
-def get_booking(date: str, id_master: int, sf: SchedulesFunctions = Depends()):
-    return sf.get_appointments(date, id_master)
 
 @router.get("/get_free_slots")
 def get_free_slots(id_master: int,date:str, id_service: int, weekday: str, sf: SchedulesFunctions = Depends()):

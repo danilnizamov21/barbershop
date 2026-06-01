@@ -2,6 +2,7 @@ from fastapi import FastAPI
 import uvicorn
 from app.core.session import engine, Base
 from app.routers.booking import router as booking
+from app.routers.master import router as master
 from app.models.service import Services
 from app.models.masters import Master
 from app.models.masters_service import MastersServices
@@ -11,8 +12,7 @@ app = FastAPI()
 Base.metadata.create_all(bind=engine)
 
 app.include_router(booking,prefix="/user",tags=["User"])
-
-
+app.include_router(master,prefix="/master",tags=["Master"])
 
 
 

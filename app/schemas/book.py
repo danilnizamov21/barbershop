@@ -9,4 +9,4 @@ class Create_Book(BaseModel):
     name: str
     surname: str
     email: str
-    number: int
+    number: str

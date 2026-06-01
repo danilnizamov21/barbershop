@@ -12,6 +12,6 @@ class Books(Base):
     date_time = Column(DateTime, default=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
     name = Column(String)
     surname = Column(String)
-    number = Column(Integer)
+    number = Column(String)
     email = Column(String)
     status = Column(String,default="В ожидании")
