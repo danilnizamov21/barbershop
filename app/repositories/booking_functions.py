@@ -126,65 +126,86 @@ class SchedulesFunctions:
         return busy_slots
     
     def get_free_slots(self,id_master,date, id_service, weekday):
-        service_time = self.session.query(Services).filter(Services.id==id_service).first().lead_time
-        added_time = self.session.query(MastersServices).filter(MastersServices.id_master==id_master, MastersServices.id_service==id_service).first().time
+        service_time = self.session.query(Services).filter(Services.id==id_service).first().lead_time# type: ignore
+        added_time = self.session.query(MastersServices).filter(MastersServices.id_master==id_master, MastersServices.id_service==id_service).first().time# type: ignore
         current_schedule = self.session.query(Schedules).filter(Schedules.id_master==id_master, Schedules.weekday==weekday).first()
+        start_lunch = current_schedule.start_of_lunch # type: ignore
+        end_lunch = current_schedule.end_of_lunch# type: ignore
         day = datetime.strptime(date, "%Y-%m-%d").date()
         time_required = service_time + added_time
         free_slots = []
-
+        start_lunch = datetime.combine(day, current_schedule.start_of_lunch)# type: ignore
+        end_lunch = datetime.combine(day, current_schedule.end_of_lunch)# type: ignore
+        
         get_appointments = self.get_appointments(date, id_master)
         if not get_appointments:
-            current_start = datetime.combine(day, current_schedule.start)
-            current_end = datetime.combine(day, current_schedule.end)
-            while current_start  + timedelta(minutes=time_required) <= current_end:
+            current_start = datetime.combine(day, current_schedule.start)# type: ignore
+            current_end = datetime.combine(day, current_schedule.end)# type: ignore
+            
+            while current_start  + timedelta(minutes=time_required) <= start_lunch:# type: ignore
                 free_slots.append({
                     "start": current_start,
-                    "end": current_start + timedelta(minutes=time_required),
+                    "end": current_start + timedelta(minutes=time_required),# type: ignore
                     "start_str": current_start.strftime("%H:%M"),
-                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
+                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
                 })
-                current_start += timedelta(minutes=time_required) 
+                current_start += timedelta(minutes=time_required) # type: ignore
+            current_start = end_lunch
+            while current_start  + timedelta(minutes=time_required) <= current_end:# type: ignore
+                free_slots.append({
+                    "start": current_start,
+                    "end": current_start + timedelta(minutes=time_required),# type: ignore
+                    "start_str": current_start.strftime("%H:%M"),
+                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                })
+                current_start += timedelta(minutes=time_required) # type: ignore
             return free_slots
         
         first_appointment = get_appointments[0]
-        if first_appointment["start"] > datetime.combine(day, current_schedule.start):
-            current_start  =datetime.combine(day, current_schedule.start)
+        if first_appointment["start"] > datetime.combine(day, current_schedule.start):# type: ignore
+            current_start  =datetime.combine(day, current_schedule.start)# type: ignore
             current_end = first_appointment["end"]
-            while current_start + timedelta(minutes=time_required) <= current_end:
-                free_slots.append({
-                    "start": current_start,
-                    "end": current_start + timedelta(minutes=time_required),
-                    "start_str": current_start.strftime("%H:%M"),
-                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
-                })
-                current_start += timedelta(minutes=time_required)  
+            while current_start + timedelta(minutes=time_required) <= current_end:# type: ignore
+                slot_end = current_start + timedelta(minutes=time_required)# type: ignore
+                if slot_end <= start_lunch or current_start >= end_lunch:
+                    free_slots.append({
+                        "start": current_start,
+                        "end": current_start + timedelta(minutes=time_required),# type: ignore
+                        "start_str": current_start.strftime("%H:%M"),
+                        "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                    })
+                current_start += timedelta(minutes=time_required)  # type: ignore
         
         for i in range(len(get_appointments) - 1):
             current_appointment_end = get_appointments[i]["end"]
             next_appointment_start = get_appointments[i + 1]["start"]
             
             current_start = current_appointment_end
-            while current_start + timedelta(minutes=time_required) <= next_appointment_start:
-                free_slots.append({
-                    "start": current_start.time(),
-                    "end": (current_start + timedelta(minutes=time_required)).time(),
-                    "start_str": current_start.strftime("%H:%M"),
-                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
-                })
-                current_start += timedelta(minutes=time_required)
+            while current_start + timedelta(minutes=time_required) <= next_appointment_start:# type: ignore
+                slot_end = current_start + timedelta(minutes=time_required)# type: ignore
+                if slot_end <= start_lunch or current_start >=  end_lunch:
+                    free_slots.append({
+                        "start": current_start.time(),
+                        "end": (current_start + timedelta(minutes=time_required)).time(),# type: ignore
+                        "start_str": current_start.strftime("%H:%M"),
+                        "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                    })
+                current_start += timedelta(minutes=time_required)# type: ignore
         last_appointment = get_appointments[-1]
-        if last_appointment["end"] < datetime.combine(day, current_schedule.end):
+        if last_appointment["end"] < datetime.combine(day, current_schedule.end):# type: ignore
             current_start = last_appointment["end"]
-            current_end = datetime.combine(day, current_schedule.end)
-            while current_start + timedelta(minutes=time_required) <= current_end:
-                free_slots.append({
-                    "start": current_start,
-                    "end": current_start + timedelta(minutes=time_required),
-                    "start_str": current_start.strftime("%H:%M"),
-                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")
-                })
-                current_start += timedelta(minutes=time_required)
+            current_end = datetime.combine(day, current_schedule.end)# type: ignore
+            while current_start + timedelta(minutes=time_required) <= current_end:# type: ignore
+                
+                slot_end = current_start + timedelta(minutes=time_required)# type: ignore
+                if slot_end <= start_lunch or current_start >=  end_lunch:
+                    free_slots.append({
+                        "start": current_start,
+                        "end": current_start + timedelta(minutes=time_required),# type: ignore
+                        "start_str": current_start.strftime("%H:%M"),
+                        "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                    })
+                current_start += timedelta(minutes=time_required)# type: ignore
         print(get_appointments)
         print(free_slots)
         return free_slots

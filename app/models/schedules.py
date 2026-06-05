@@ -9,4 +9,7 @@ class Schedules(Base):
     weekday = Column(String)
     start =  Column(Time)
     end =Column(Time)
+    start_of_lunch=Column(Time)
+    end_of_lunch=Column(Time)
+    
     
