@@ -25,7 +25,7 @@ class MasterFunctions:
         return new_schedule
     
     def update_schedule(self, payload:Update_Schedule):
-        schedule = self.session.query(Schedules).filter(Schedules.id == payload.id).first()
+        schedule = self.session.query(Schedules).filter(Schedules.id == payload.id_master).first()
         if not schedule:
             return {"error": "Schedule not found"}
         

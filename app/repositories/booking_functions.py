@@ -53,22 +53,55 @@ class BookingFunctions:
     
 
     def create_booking(self, payload: Create_Book):
+        if hasattr(payload.date_time, 'tzinfo') and payload.date_time.tzinfo:
+            payload.date_time = payload.date_time.replace(tzinfo=None)
+        obj_a = SchedulesFunctions(self.session)  # добавь скобки
+        date_str = payload.date_time
+        if isinstance(date_str, datetime):
+            date_obj = date_str
+        else:
+            date_obj = datetime.strptime(date_str.split()[0], "%Y-%m-%d")
+        day_number = date_obj.weekday()
+        days_ru = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
+        res = obj_a.get_free_slots(payload.id_master, payload.date_time, payload.id_service, days_ru[day_number])  
+        if isinstance(payload.date_time, str):
+            booking_time = datetime.strptime(payload.date_time, "%Y-%m-%d %H:%M")
+        else:
+            booking_time = payload.date_time
+        
+        existing = self.session.query(Books).filter(
+            Books.id_master == payload.id_master,
+            Books.date_time == payload.date_time
+        ).first()
+    
+        if existing:
+            return None  
+        
 
-        new_booking = Books(
-            id_master=payload.id_master,
-            id_service=payload.id_service,
-            date_time=payload.date_time,
-            name=payload.name,
-            surname=payload.surname,
-            number=payload.number,
-            email=payload.email,
-            status="В ожидании"
-        )
-        self.session.add(new_booking)
-        self.session.commit()
-        return new_booking
-    
-    
+        for slot in res:
+            if slot["start"] <= booking_time <= slot["end"]:
+                existing2 = self.session.query(Books).filter(
+                Books.id_master == payload.id_master,
+                Books.date_time == payload.date_time
+            ).first()
+            
+                if existing2:
+                    return None
+                new_booking = Books(
+                    id_master=payload.id_master,
+                    id_service=payload.id_service,
+                    date_time=payload.date_time,
+                    name=payload.name,
+                    surname=payload.surname,
+                    number=payload.number,
+                    email=payload.email,
+                    status="В ожидании"
+                )
+                self.session.add(new_booking)
+                self.session.commit()
+                return new_booking
+        
+        
 
 class SchedulesFunctions:
     def __init__(self, session: Session = Depends(get_database)):
@@ -131,7 +164,10 @@ class SchedulesFunctions:
         current_schedule = self.session.query(Schedules).filter(Schedules.id_master==id_master, Schedules.weekday==weekday).first()
         start_lunch = current_schedule.start_of_lunch # type: ignore
         end_lunch = current_schedule.end_of_lunch# type: ignore
-        day = datetime.strptime(date, "%Y-%m-%d").date()
+        if isinstance(date, str):
+            day = datetime.strptime(date, "%Y-%m-%d").date()
+        else:
+            day = date.date() if hasattr(date, 'date') else date
         time_required = service_time + added_time
         free_slots = []
         start_lunch = datetime.combine(day, current_schedule.start_of_lunch)# type: ignore
@@ -185,8 +221,8 @@ class SchedulesFunctions:
                 slot_end = current_start + timedelta(minutes=time_required)# type: ignore
                 if slot_end <= start_lunch or current_start >=  end_lunch:
                     free_slots.append({
-                        "start": current_start.time(),
-                        "end": (current_start + timedelta(minutes=time_required)).time(),# type: ignore
+                        "start": current_start,
+                        "end": (current_start + timedelta(minutes=time_required)),# type: ignore
                         "start_str": current_start.strftime("%H:%M"),
                         "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
                     })
@@ -206,6 +242,5 @@ class SchedulesFunctions:
                         "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
                     })
                 current_start += timedelta(minutes=time_required)# type: ignore
-        print(get_appointments)
-        print(free_slots)
+        
         return free_slots
