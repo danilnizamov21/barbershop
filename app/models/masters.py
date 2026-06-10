@@ -7,7 +7,8 @@ class Master(Base):
     id = Column(Integer,primary_key=True,autoincrement=True)
     name = Column(String, nullable=False)
     surname = Column(String, nullable=False)
-    
+    hash_password = Column(String, nullable=False)
+    role = Column(Integer, default=0) # 0 парикмахер, 1 админ
 
     master_service = relationship("MastersServices", backref="masters", cascade="all, delete-orphan")
     schedules = relationship("Schedules", backref="masters", cascade="all, delete-orphan")

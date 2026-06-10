@@ -24,8 +24,8 @@ class MasterFunctions:
         self.session.refresh(new_schedule)
         return new_schedule
     
-    def update_schedule(self, payload:Update_Schedule):
-        schedule = self.session.query(Schedules).filter(Schedules.id == payload.id_master).first()
+    def update_schedule(self, payload:Update_Schedule, master_id: int):
+        schedule = self.session.query(Schedules).filter(Schedules.id == master_id).first()
         if not schedule:
             return {"error": "Schedule not found"}
         
@@ -39,3 +39,12 @@ class MasterFunctions:
         self.session.commit()
         self.session.refresh(schedule)
         return schedule
+    
+    def delete_day(self,weekday: str, master_id: int):
+        schedule = self.session.query(Schedules).filter(Schedules.weekday == weekday, Schedules.id_master == master_id).first()
+        if not schedule:
+            return {"error": " not found"}
+        
+        self.session.delete(schedule)
+        self.session.commit()
+        return {"message": "day deleted"}

@@ -10,7 +10,6 @@ class Create_Schedule(BaseModel):
 
 class Update_Schedule(BaseModel):
     id: int
-    id_master: int
     weekday: str
     start_time: str
     end_time: str
