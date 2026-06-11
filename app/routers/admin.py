@@ -6,7 +6,7 @@ from app.schemas.admin import Create_Admin
 router = APIRouter()
 
 
-@router.post("/delete_master", dependencies=[Depends(auth.access_token_required)]) 
+@router.delete("/delete_master", dependencies=[Depends(auth.access_token_required)]) 
 def delete_master(master_id: int, admin_functions: AdminFunctions = Depends(),user_data=Depends(auth.access_token_required)):
     user_id = user_data.sub
     if user_id == 1:
@@ -15,9 +15,9 @@ def delete_master(master_id: int, admin_functions: AdminFunctions = Depends(),us
         return {"error": "no role"}
     
 @router.post("/create_master", dependencies=[Depends(auth.access_token_required)])
-def create_master(payload: Create_Admin, role:int, admin_functions: AdminFunctions = Depends(),user_data=Depends(auth.access_token_required)):
-    user_id = user_data.sub
-    if user_id == 1:
-        return admin_functions.create_master(payload, role)
-    else:
-        return {"error": "no role"}
+def create_master(payload: Create_Admin, admin_functions: AdminFunctions = Depends(),user_data=Depends(auth.access_token_required)):
+    try:
+        user = user_data.sub
+        return admin_functions.create_master(payload, user)
+    except Exception as e:
+        return {"error": str(e)}

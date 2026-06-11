@@ -1,7 +1,6 @@
 from pydantic import BaseModel
 
 class Create_Schedule(BaseModel):
-    id_master: int
     weekday: str
     start_time: str
     end_time: str
@@ -9,9 +8,12 @@ class Create_Schedule(BaseModel):
     end_of_lunch: str
 
 class Update_Schedule(BaseModel):
-    id: int
-    weekday: str
     start_time: str
     end_time: str
     start_of_lunch: str
     end_of_lunch: str
+
+class AddMasterService(BaseModel):
+    id_service: int
+    added_value: int | None
+    time: int | None

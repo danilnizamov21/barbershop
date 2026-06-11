@@ -5,10 +5,11 @@ from sqlalchemy.orm import Session
 from app.core.get_db import get_database
 from app.models.masters import Master
 config = AuthXConfig(
-    JWT_SECRET_KEY="secret",
+    JWT_SECRET_KEY="secretkey1234567890",
     JWT_ACCESS_COOKIE_NAME="access_token",
     JWT_TOKEN_LOCATION=["cookies"],
     JWT_ACCESS_TOKEN_EXPIRES=3600, #type: ignore
+    JWT_COOKIE_CSRF_PROTECT=False,
     JWT_ALGORITHM="HS256"
 )
 auth = AuthX(config=config)

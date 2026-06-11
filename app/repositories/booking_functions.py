@@ -2,6 +2,13 @@ from datetime import date, datetime, timedelta
 
 from fastapi import Depends
 from sqlalchemy.orm import Session
+from app.core.exceptions import (
+    MasterNotFoundError, 
+    ServiceNotFoundError,
+    SlotNotAvailableError,
+    InvalidBookingError,
+    DatabaseError
+)
 from app.core.get_db import get_database
 from app.models.books import Books
 from app.models.masters import Master
@@ -22,86 +29,109 @@ class BookingFunctions:
         return self.session.query(Services).all()
     
     def get_master_services(self, id: int):
-        get_masters_services_table = self.session.query(MastersServices).filter(MastersServices.id_master==id).all() #переменная для получения промежуточной таблицы так кака в ней храним id причвески и id парикмахера
-        result = []
-        for ms in get_masters_services_table:
-            service = self.session.query(Services).filter(Services.id == ms.id_service).first()
-            if service:
-                result.append(ServicesFromMaster(
-                    name=service.name, # type: ignore
-                    price=ms.added_value+service.price, # type: ignore
-                    time=ms.time + service.lead_time # type: ignore
-                ))
-        return result
+        try:
+            get_masters_services_table = self.session.query(MastersServices).filter(MastersServices.id_master==id).all() #переменная для получения промежуточной таблицы так кака в ней храним id причвески и id парикмахера
+            result = []
+            for ms in get_masters_services_table:
+                service = self.session.query(Services).filter(Services.id == ms.id_service).first()
+                if service:
+                    result.append(ServicesFromMaster(
+                        name=service.name, # type: ignore
+                        price=ms.added_value+service.price, # type: ignore
+                        time=ms.time + service.lead_time # type: ignore
+                    ))
+            return result
+        except Exception as e:
+            raise ServiceNotFoundError()
     
     def get_service_masters(self, id: int):
         masters_services = self.session.query(MastersServices).filter(MastersServices.id_service==id).all()
-        service = self.session.query(Services).filter(Services.id==id).first()
-        
-        result = []
-        for ms in masters_services:
-            master = self.session.query(Master).filter(Master.id == ms.id_master).first()
-            if master: 
-                result.append(MastersWithService(
-                    name=master.name, # type: ignore
-                    surname=master.surname, # pyright: ignore[reportArgumentType]
-                    price=ms.added_value+service.price, # type: ignore
-                    lead_time=ms.time + service.lead_time # type: ignore
-                ))
-
-        return result
-    
+        try:
+            service = self.session.query(Services).filter(Services.id==id).first()
+            result = []
+            for ms in masters_services:
+                master = self.session.query(Master).filter(Master.id == ms.id_master).first()
+                if master: 
+                    result.append(MastersWithService(
+                        name=master.name, # type: ignore
+                        surname=master.surname, # pyright: ignore[reportArgumentType]
+                        price=ms.added_value+service.price, # type: ignore
+                        lead_time=ms.time + service.lead_time # type: ignore
+                    ))
+            return result
+        except Exception as e:
+            raise MasterNotFoundError()
 
     def create_booking(self, payload: Create_Book):
-        if hasattr(payload.date_time, 'tzinfo') and payload.date_time.tzinfo:
-            payload.date_time = payload.date_time.replace(tzinfo=None)
-        obj_a = SchedulesFunctions(self.session)  # добавь скобки
-        date_str = payload.date_time
-        if isinstance(date_str, datetime):
-            date_obj = date_str
-        else:
-            date_obj = datetime.strptime(date_str.split()[0], "%Y-%m-%d")
-        day_number = date_obj.weekday()
-        days_ru = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
-        res = obj_a.get_free_slots(payload.id_master, payload.date_time, payload.id_service, days_ru[day_number])  
-        if isinstance(payload.date_time, str):
-            booking_time = datetime.strptime(payload.date_time, "%Y-%m-%d %H:%M")
-        else:
-            booking_time = payload.date_time
-        
-        existing = self.session.query(Books).filter(
-            Books.id_master == payload.id_master,
-            Books.date_time == payload.date_time
-        ).first()
-    
-        if existing:
-            return None  
-        
-
-        for slot in res:
-            if slot["start"] <= booking_time <= slot["end"]:
-                existing2 = self.session.query(Books).filter(
+        try:
+            # Проверяем существование мастера
+            master = self.session.query(Master).filter(Master.id == payload.id_master).first()
+            if not master:
+                raise MasterNotFoundError()
+            
+            # Проверяем существование сервиса
+            service = self.session.query(Services).filter(Services.id == payload.id_service).first()
+            if not service:
+                raise ServiceNotFoundError()
+            
+            # Валидация даты
+            if isinstance(payload.date_time, str):
+                booking_time = datetime.strptime(payload.date_time, "%Y-%m-%d %H:%M")
+            else:
+                booking_time = payload.date_time
+            
+            if booking_time < datetime.now():
+                raise InvalidBookingError("Нельзя забронировать на прошедшее время")
+            
+           
+            if hasattr(payload.date_time, 'tzinfo') and payload.date_time.tzinfo:
+                payload.date_time = payload.date_time.replace(tzinfo=None)
+            
+            existing = self.session.query(Books).filter(
                 Books.id_master == payload.id_master,
                 Books.date_time == payload.date_time
             ).first()
             
-                if existing2:
-                    return None
-                new_booking = Books(
-                    id_master=payload.id_master,
-                    id_service=payload.id_service,
-                    date_time=payload.date_time,
-                    name=payload.name,
-                    surname=payload.surname,
-                    number=payload.number,
-                    email=payload.email,
-                    status="В ожидании"
-                )
-                self.session.add(new_booking)
-                self.session.commit()
-                return new_booking
+            if existing:
+                raise SlotNotAvailableError()
+            
+            obj_a = SchedulesFunctions(self.session)
+            date_obj = booking_time if isinstance(booking_time, datetime) else datetime.strptime(str(booking_time), "%Y-%m-%d")
+            day_number = date_obj.weekday()
+            days_ru = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
+            res = obj_a.get_free_slots(payload.id_master, payload.date_time, payload.id_service, days_ru[day_number])
+            
+            # Ищем доступный слот
+            slot_found = False
+            for slot in res:
+                if slot["start"] <= booking_time <= slot["end"]:
+                    slot_found = True
+                    break
+            
+            if not slot_found:
+                raise SlotNotAvailableError()
+            
+            new_booking = Books(
+                id_master=payload.id_master,
+                id_service=payload.id_service,
+                date_time=payload.date_time,
+                name=payload.name,
+                surname=payload.surname,
+                number=payload.number,
+                email=payload.email,
+                status="В ожидании"
+            )
+            self.session.add(new_booking)
+            self.session.commit()
+            self.session.refresh(new_booking)
+            return new_booking
         
-        
+        except (MasterNotFoundError, ServiceNotFoundError, SlotNotAvailableError, InvalidBookingError):
+            self.session.rollback()
+            raise
+        except Exception as e:
+            self.session.rollback()
+            raise DatabaseError()
 
 class SchedulesFunctions:
     def __init__(self, session: Session = Depends(get_database)):

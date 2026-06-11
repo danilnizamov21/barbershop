@@ -6,20 +6,31 @@ from app.repositories.master_functions import MasterFunctions
 from app.schemas.book import Create_Book
 from sqlalchemy.orm import Session
 from app.repositories.auth import auth
-from app.schemas.schedule import Create_Schedule, Update_Schedule
+from app.schemas.master import AddMasterService, Create_Schedule, Update_Schedule
 
 router = APIRouter()
 
 #создать расписание (ручка для мастера)
 @router.post("/create_schedule", dependencies=[Depends(auth.access_token_required)])
-def create_schedule(payload: Create_Schedule, sd: MasterFunctions = Depends()):
-    return sd.create_schedule(payload)
+def create_schedule(payload: Create_Schedule, sd: MasterFunctions = Depends(), user_data=Depends(auth.access_token_required)):
+    user_id = int(user_data.sub)
+    return sd.create_schedule(payload, master_id=user_id)
 
 @router.put("/update_schedule", dependencies=[Depends(auth.access_token_required)])
-def update_schedule(payload: Update_Schedule, sd: MasterFunctions = Depends()):
-    return sd.update_schedule(payload)
+def update_schedule(weekday: str, payload: Update_Schedule, sd: MasterFunctions = Depends(), user_data=Depends(auth.access_token_required)):
+    user_id = int(user_data.sub)
+    return sd.update_schedule(payload, user_id,weekday)
 
-@router.post("/delete_schedule", dependencies=[Depends(auth.access_token_required)])
+@router.delete("/delete_schedule", dependencies=[Depends(auth.access_token_required)])
 def delete_schedule(weekday: str, sd: MasterFunctions = Depends(),user_data=Depends(auth.access_token_required)):
-    user_id = user_data.sub
+    user_id = int(user_data.sub)
     return sd.delete_day(weekday, user_id)
+@router.get("/get_schedule", dependencies=[Depends(auth.access_token_required)])
+def get_schedule(sd: MasterFunctions = Depends(),user_data=Depends(auth.access_token_required)):
+    user_id = int(user_data.sub)
+    return sd.get_schedule(user_id)
+
+@router.post("/add_service", dependencies=[Depends(auth.access_token_required)])
+def add_service_to_master(payload: AddMasterService, mf: MasterFunctions = Depends(), user_data=Depends(auth.access_token_required)):
+    user_id = int(user_data.sub)
+    return mf.add_service_to_master(payload, user_id)
