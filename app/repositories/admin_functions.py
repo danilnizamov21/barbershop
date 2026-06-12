@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import Depends
 from app.core.get_db import get_database
 from app.core.exceptions import (
@@ -8,21 +10,30 @@ from app.core.exceptions import (
 from app.models.masters import Master
 from app.repositories.auth import hash_pass
 from sqlalchemy.orm import Session
-
+from app.core.log import configure_logging
 from app.schemas.admin import Create_Admin
-
+configure_logging()
 class AdminFunctions:
     def __init__(self, session: Session = Depends(get_database)): # type: ignore
+        logging.info("Инициализация репозитория AdminFunctions с сессией базы данных.")
         self.session = session
-
-    def create_master(self, payload: Create_Admin, sub: str):
+    def check_role(self, sub: int):
         try:
-            role_user = self.session.query(Master).filter(Master.id == int(sub)).first()
-            
-            if role_user is None: 
+            user = self.session.query(Master).filter(Master.id == sub).first()
+            logging.info(f"Пользователь с ID {sub} найден для проверки роли.")
+            if user is None:
                 raise MasterNotFoundError()
-            
-            if role_user.role != 1:
+            return user.role
+        except MasterNotFoundError:
+            logging.warning(f"Пользователь с ID {sub} не найден при проверке роли.")
+            raise
+        except Exception as e:
+            logging.critical(f"Ошибка при проверке роли пользователя с ID {sub}: {e}")
+            raise DatabaseError()
+    def create_master(self, payload: Create_Admin, sub: int):
+        try:
+            role = self.check_role(sub)
+            if role != 1:
                 raise PermissionDeniedError()
             
             hash_password = hash_pass(payload.password)
@@ -37,14 +48,21 @@ class AdminFunctions:
             self.session.refresh(new_master)
             return {"message": "master created"}
         except (MasterNotFoundError, PermissionDeniedError):
+            logging.warning(f"Ошибка при создании мастера: {MasterNotFoundError.__name__} или {PermissionDeniedError.__name__}")
             self.session.rollback()
             raise
         except Exception as e:
+            logging.critical(f" ошибка при создании мастера: {e}")
             self.session.rollback()
             raise DatabaseError()
-    def delete_master(self, master_id: int):
+    def delete_master(self, master_id: int, sub: int):
         try:
+            role = self.check_role(sub)
+            if role != 1:
+                raise PermissionDeniedError()
+
             master = self.session.query(Master).filter(Master.id == master_id).first()
+            logging.info(f"Поиск мастера с ID {master_id} для удаления.")
             if not master:
                 raise MasterNotFoundError()
             
@@ -52,9 +70,11 @@ class AdminFunctions:
             self.session.commit()
             return {"message": "master deleted"}
         except MasterNotFoundError:
+            logging.warning(f"Мастер с ID {master_id} не найден для удаления.")
             self.session.rollback()
             raise
         except Exception as e:
+            logging.critical(f"ошибка при удалении мастера с ID {master_id}: {e}")
             self.session.rollback()
             raise DatabaseError()
         

@@ -1,7 +1,7 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 class Create_Admin(BaseModel):
-    name: str
-    surname: str
-    password: str
+    name: str = Field(...,min_length=1, max_length=50)
+    surname: str = Field(...,min_length=1, max_length=50)
+    password: str = Field(...,min_length=8, max_length=100)
     role: int

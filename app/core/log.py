@@ -23,11 +23,3 @@ def configure_logging():
     error_handler.setFormatter(formatter)  
     logging.getLogger().addHandler(error_handler)
 
-def main():
-    configure_logging()
-    logging.warning("Это предупреждение")     
-    logging.error("Это ошибка")               
-    logging.critical("Это критично")           
-
-if __name__ == "__main__":
-    main()

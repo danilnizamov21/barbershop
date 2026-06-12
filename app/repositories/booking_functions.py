@@ -1,4 +1,5 @@
 from datetime import date, datetime, timedelta
+import logging
 
 from fastapi import Depends
 from sqlalchemy.orm import Session
@@ -10,6 +11,7 @@ from app.core.exceptions import (
     DatabaseError
 )
 from app.core.get_db import get_database
+from app.core.log import configure_logging
 from app.models.books import Books
 from app.models.masters import Master
 from app.models.masters_service import MastersServices
@@ -17,17 +19,26 @@ from app.models.schedules import Schedules
 from app.models.service import Services
 from app.schemas.book import Create_Book
 from app.schemas.services import MastersWithService, ServicesFromMaster
-
+configure_logging()
 class BookingFunctions:
     def __init__(self, session: Session = Depends(get_database)):
+        logging.info("инициализация репозитория BookingFunctions с сессией ")
         self.session = session
 
     def get_all_masters(self):
-        return self.session.query(Master).all()
-    
+        try:
+            return self.session.query(Master).all()
+        except Exception as e:
+            logging.critical(f"Ошибка при получении всех мастеров: {e}")
+            raise DatabaseError()
+
     def get_all_services(self):
-        return self.session.query(Services).all()
-    
+        try:
+            return self.session.query(Services).all()
+        except Exception as e:
+            logging.critical(f"Ошибка при получении всех услуг: {e}")
+            raise DatabaseError()
+
     def get_master_services(self, id: int):
         try:
             get_masters_services_table = self.session.query(MastersServices).filter(MastersServices.id_master==id).all() #переменная для получения промежуточной таблицы так кака в ней храним id причвески и id парикмахера
@@ -42,8 +53,9 @@ class BookingFunctions:
                     ))
             return result
         except Exception as e:
+            logging.critical(f"Ошибка при получении услуг мастера с ID {id}: {e}")
             raise ServiceNotFoundError()
-    
+
     def get_service_masters(self, id: int):
         masters_services = self.session.query(MastersServices).filter(MastersServices.id_service==id).all()
         try:
@@ -60,21 +72,22 @@ class BookingFunctions:
                     ))
             return result
         except Exception as e:
+            logging.critical(f"Ошибка при получении мастеров для услуги с ID {id}: {e}")
             raise MasterNotFoundError()
 
     def create_booking(self, payload: Create_Book):
         try:
-            # Проверяем существование мастера
+           
             master = self.session.query(Master).filter(Master.id == payload.id_master).first()
             if not master:
                 raise MasterNotFoundError()
             
-            # Проверяем существование сервиса
+            
             service = self.session.query(Services).filter(Services.id == payload.id_service).first()
             if not service:
                 raise ServiceNotFoundError()
             
-            # Валидация даты
+            
             if isinstance(payload.date_time, str):
                 booking_time = datetime.strptime(payload.date_time, "%Y-%m-%d %H:%M")
             else:
@@ -128,9 +141,11 @@ class BookingFunctions:
         
         except (MasterNotFoundError, ServiceNotFoundError, SlotNotAvailableError, InvalidBookingError):
             self.session.rollback()
+            logging.warning(f"Ошибка при создании бронирования для мастера ID {payload.id_master} и услуги ID {payload.id_service}")
             raise
         except Exception as e:
             self.session.rollback()
+            logging.critical(f"Неожиданная ошибка при создании бронирования: {e}")
             raise DatabaseError()
 
 class SchedulesFunctions:
@@ -138,139 +153,146 @@ class SchedulesFunctions:
         self.session = session
 
     def get_appointments(self, date, id_master):
-        
-        if isinstance(date, str):
-            target_date = datetime.strptime(date, "%Y-%m-%d").date()
-        else:
-            target_date = date
-        
-        start_of_day = datetime.combine(target_date, datetime.min.time())  
-        end_of_day = datetime.combine(target_date, datetime.max.time())    
-        
-        appointments = self.session.query(Books).filter(
-            Books.date_time >= start_of_day,
-            Books.date_time <= end_of_day,
-            Books.id_master == id_master
-        ).all()
+        try:
+            if isinstance(date, str):
+                target_date = datetime.strptime(date, "%Y-%m-%d").date()
+            else:
+                target_date = date
+            
+            start_of_day = datetime.combine(target_date, datetime.min.time())  
+            end_of_day = datetime.combine(target_date, datetime.max.time())    
+            
+            appointments = self.session.query(Books).filter(
+                Books.date_time >= start_of_day,
+                Books.date_time <= end_of_day,
+                Books.id_master == id_master
+            ).all()
 
-        
-        busy_slots = []
-        
-        for appointment in appointments:
             
-            service = self.session.query(Services).filter(Services.id == appointment.id_service).first()
+            busy_slots = []
+            
+            for appointment in appointments:
+                
+                service = self.session.query(Services).filter(Services.id == appointment.id_service).first()
+                
+                
+                master_service = self.session.query(MastersServices).filter(
+                    MastersServices.id_master == appointment.id_master,
+                    MastersServices.id_service == appointment.id_service
+                ).first()
+                
+                if service and master_service:
+                    
+                    total_minutes = service.lead_time + master_service.time
+                    start = appointment.date_time
+                    
+                    
+                    end = start + timedelta(minutes=total_minutes) # type: ignore
+                    
+                    
+                    busy_slots.append({
+                        "start": start,
+                        "end": end,
+                        "start_str": start.strftime("%H:%M"),
+                        "end_str": end.strftime("%H:%M"),
+                        "duration": total_minutes
+                    })
             
             
-            master_service = self.session.query(MastersServices).filter(
-                MastersServices.id_master == appointment.id_master,
-                MastersServices.id_service == appointment.id_service
-            ).first()
+            busy_slots.sort(key=lambda x: x["start"])
             
-            if service and master_service:
-                
-                total_minutes = service.lead_time + master_service.time
-                start = appointment.date_time
-                
-                
-                end = start + timedelta(minutes=total_minutes) # type: ignore
-                
-                
-                busy_slots.append({
-                    "start": start,
-                    "end": end,
-                    "start_str": start.strftime("%H:%M"),
-                    "end_str": end.strftime("%H:%M"),
-                    "duration": total_minutes
-                })
-        
-        
-        busy_slots.sort(key=lambda x: x["start"])
-        
-        return busy_slots
+            return busy_slots
+        except Exception as e:
+            logging.critical(f"Ошибка при получении занятых слотов для мастера ID {id_master} на дату {date}: {e}")
+            raise DatabaseError()
     
     def get_free_slots(self,id_master,date, id_service, weekday):
-        service_time = self.session.query(Services).filter(Services.id==id_service).first().lead_time# type: ignore
-        added_time = self.session.query(MastersServices).filter(MastersServices.id_master==id_master, MastersServices.id_service==id_service).first().time# type: ignore
-        current_schedule = self.session.query(Schedules).filter(Schedules.id_master==id_master, Schedules.weekday==weekday).first()
-        start_lunch = current_schedule.start_of_lunch # type: ignore
-        end_lunch = current_schedule.end_of_lunch# type: ignore
-        if isinstance(date, str):
-            day = datetime.strptime(date, "%Y-%m-%d").date()
-        else:
-            day = date.date() if hasattr(date, 'date') else date
-        time_required = service_time + added_time
-        free_slots = []
-        start_lunch = datetime.combine(day, current_schedule.start_of_lunch)# type: ignore
-        end_lunch = datetime.combine(day, current_schedule.end_of_lunch)# type: ignore
-        
-        get_appointments = self.get_appointments(date, id_master)
-        if not get_appointments:
-            current_start = datetime.combine(day, current_schedule.start)# type: ignore
-            current_end = datetime.combine(day, current_schedule.end)# type: ignore
+        try:
+            service_time = self.session.query(Services).filter(Services.id==id_service).first().lead_time# type: ignore
+            added_time = self.session.query(MastersServices).filter(MastersServices.id_master==id_master, MastersServices.id_service==id_service).first().time# type: ignore
+            current_schedule = self.session.query(Schedules).filter(Schedules.id_master==id_master, Schedules.weekday==weekday).first()
+            start_lunch = current_schedule.start_of_lunch # type: ignore
+            end_lunch = current_schedule.end_of_lunch# type: ignore
+            if isinstance(date, str):
+                day = datetime.strptime(date, "%Y-%m-%d").date()
+            else:
+                day = date.date() if hasattr(date, 'date') else date
+            time_required = service_time + added_time
+            free_slots = []
+            start_lunch = datetime.combine(day, current_schedule.start_of_lunch)# type: ignore
+            end_lunch = datetime.combine(day, current_schedule.end_of_lunch)# type: ignore
             
-            while current_start  + timedelta(minutes=time_required) <= start_lunch:# type: ignore
-                free_slots.append({
-                    "start": current_start,
-                    "end": current_start + timedelta(minutes=time_required),# type: ignore
-                    "start_str": current_start.strftime("%H:%M"),
-                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
-                })
-                current_start += timedelta(minutes=time_required) # type: ignore
-            current_start = end_lunch
-            while current_start  + timedelta(minutes=time_required) <= current_end:# type: ignore
-                free_slots.append({
-                    "start": current_start,
-                    "end": current_start + timedelta(minutes=time_required),# type: ignore
-                    "start_str": current_start.strftime("%H:%M"),
-                    "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
-                })
-                current_start += timedelta(minutes=time_required) # type: ignore
-            return free_slots
-        
-        first_appointment = get_appointments[0]
-        if first_appointment["start"] > datetime.combine(day, current_schedule.start):# type: ignore
-            current_start  =datetime.combine(day, current_schedule.start)# type: ignore
-            current_end = first_appointment["end"]
-            while current_start + timedelta(minutes=time_required) <= current_end:# type: ignore
-                slot_end = current_start + timedelta(minutes=time_required)# type: ignore
-                if slot_end <= start_lunch or current_start >= end_lunch:
-                    free_slots.append({
-                        "start": current_start,
-                        "end": current_start + timedelta(minutes=time_required),# type: ignore
-                        "start_str": current_start.strftime("%H:%M"),
-                        "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
-                    })
-                current_start += timedelta(minutes=time_required)  # type: ignore
-        
-        for i in range(len(get_appointments) - 1):
-            current_appointment_end = get_appointments[i]["end"]
-            next_appointment_start = get_appointments[i + 1]["start"]
-            
-            current_start = current_appointment_end
-            while current_start + timedelta(minutes=time_required) <= next_appointment_start:# type: ignore
-                slot_end = current_start + timedelta(minutes=time_required)# type: ignore
-                if slot_end <= start_lunch or current_start >=  end_lunch:
-                    free_slots.append({
-                        "start": current_start,
-                        "end": (current_start + timedelta(minutes=time_required)),# type: ignore
-                        "start_str": current_start.strftime("%H:%M"),
-                        "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
-                    })
-                current_start += timedelta(minutes=time_required)# type: ignore
-        last_appointment = get_appointments[-1]
-        if last_appointment["end"] < datetime.combine(day, current_schedule.end):# type: ignore
-            current_start = last_appointment["end"]
-            current_end = datetime.combine(day, current_schedule.end)# type: ignore
-            while current_start + timedelta(minutes=time_required) <= current_end:# type: ignore
+            get_appointments = self.get_appointments(date, id_master)
+            if not get_appointments:
+                current_start = datetime.combine(day, current_schedule.start)# type: ignore
+                current_end = datetime.combine(day, current_schedule.end)# type: ignore
                 
-                slot_end = current_start + timedelta(minutes=time_required)# type: ignore
-                if slot_end <= start_lunch or current_start >=  end_lunch:
+                while current_start  + timedelta(minutes=time_required) <= start_lunch:# type: ignore
                     free_slots.append({
                         "start": current_start,
                         "end": current_start + timedelta(minutes=time_required),# type: ignore
                         "start_str": current_start.strftime("%H:%M"),
                         "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
                     })
-                current_start += timedelta(minutes=time_required)# type: ignore
-        
-        return free_slots
+                    current_start += timedelta(minutes=time_required) # type: ignore
+                current_start = end_lunch
+                while current_start  + timedelta(minutes=time_required) <= current_end:# type: ignore
+                    free_slots.append({
+                        "start": current_start,
+                        "end": current_start + timedelta(minutes=time_required),# type: ignore
+                        "start_str": current_start.strftime("%H:%M"),
+                        "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                    })
+                    current_start += timedelta(minutes=time_required) # type: ignore
+                return free_slots
+            
+            first_appointment = get_appointments[0]
+            if first_appointment["start"] > datetime.combine(day, current_schedule.start):# type: ignore
+                current_start  =datetime.combine(day, current_schedule.start)# type: ignore
+                current_end = first_appointment["end"]
+                while current_start + timedelta(minutes=time_required) <= current_end:# type: ignore
+                    slot_end = current_start + timedelta(minutes=time_required)# type: ignore
+                    if slot_end <= start_lunch or current_start >= end_lunch:
+                        free_slots.append({
+                            "start": current_start,
+                            "end": current_start + timedelta(minutes=time_required),# type: ignore
+                            "start_str": current_start.strftime("%H:%M"),
+                            "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                        })
+                    current_start += timedelta(minutes=time_required)  # type: ignore
+            
+            for i in range(len(get_appointments) - 1):
+                current_appointment_end = get_appointments[i]["end"]
+                next_appointment_start = get_appointments[i + 1]["start"]
+                
+                current_start = current_appointment_end
+                while current_start + timedelta(minutes=time_required) <= next_appointment_start:# type: ignore
+                    slot_end = current_start + timedelta(minutes=time_required)# type: ignore
+                    if slot_end <= start_lunch or current_start >=  end_lunch:
+                        free_slots.append({
+                            "start": current_start,
+                            "end": (current_start + timedelta(minutes=time_required)),# type: ignore
+                            "start_str": current_start.strftime("%H:%M"),
+                            "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                        })
+                    current_start += timedelta(minutes=time_required)# type: ignore
+            last_appointment = get_appointments[-1]
+            if last_appointment["end"] < datetime.combine(day, current_schedule.end):# type: ignore
+                current_start = last_appointment["end"]
+                current_end = datetime.combine(day, current_schedule.end)# type: ignore
+                while current_start + timedelta(minutes=time_required) <= current_end:# type: ignore
+                    
+                    slot_end = current_start + timedelta(minutes=time_required)# type: ignore
+                    if slot_end <= start_lunch or current_start >=  end_lunch:
+                        free_slots.append({
+                            "start": current_start,
+                            "end": current_start + timedelta(minutes=time_required),# type: ignore
+                            "start_str": current_start.strftime("%H:%M"),
+                            "end_str": (current_start + timedelta(minutes=time_required)).strftime("%H:%M")# type: ignore
+                        })
+                    current_start += timedelta(minutes=time_required)# type: ignore
+            
+            return free_slots
+        except Exception as e:
+            logging.critical(f"Ошибка при получении свободных слотов для мастера ID {id_master} на дату {date} и услугу ID {id_service}: {e}")
+            raise DatabaseError()
