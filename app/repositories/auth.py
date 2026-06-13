@@ -8,6 +8,7 @@ from app.core.exceptions import AuthenticationError, DatabaseError, DatabaseErro
 from app.core.get_db import get_database
 from app.core.log import configure_logging
 from app.models.masters import Master
+from app.schemas.admin import Login
 config = AuthXConfig(
     JWT_SECRET_KEY="secretkey1234567890",
     JWT_ACCESS_COOKIE_NAME="access_token",
@@ -38,25 +39,25 @@ class Auth:
         logging.info("инициализация репозитория Auth с сессией ")
         self.session = session
 
-    def login(self, firstname: str, surname: str, password: str):
+    def login(self, payload:Login):
         try:
             user = self.session.query(Master).filter(
-                Master.name == firstname, 
-                Master.surname == surname
+                Master.name == payload.firstname, 
+                Master.surname == payload.surname
             ).first()
             
-            if user and verify_password(password, user.hash_password):
+            if user and verify_password(payload.password, user.hash_password):
                 return auth.create_access_token(uid=str(user.id))
             else:
                 raise AuthenticationError() 
                 
         except AuthenticationError:
            
-            logging.warning(f"Неудачная попытка входа: {firstname} {surname}")
+            logging.warning(f"Неудачная попытка входа: {payload.firstname} {payload.surname}")
             raise  
             
         except Exception as e:
-            logging.critical(f"Ошибка БД при входе {firstname} {surname}: {e}")
+            logging.critical(f"Ошибка БД при входе {payload.firstname} {payload.surname}: {e}")
             raise DatabaseError()
     
     

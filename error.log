@@ -61,3 +61,237 @@
 2026-06-12 15:39:01 - admin:21 - CRITICAL - ошибка при вызове ручки удалении мастера с ID 10: 500: Ошибка базы данных. Попробуйте позже
 2026-06-12 15:39:01 - admin:21 - CRITICAL - ошибка при вызове ручки удалении мастера с ID 10: 500: Ошибка базы данных. Попробуйте позже
 2026-06-12 15:39:01 - admin:21 - CRITICAL - ошибка при вызове ручки удалении мастера с ID 10: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:20:22 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: can't compare offset-naive and offset-aware datetimes
+2026-06-13 16:20:22 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: can't compare offset-naive and offset-aware datetimes
+2026-06-13 16:20:22 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: can't compare offset-naive and offset-aware datetimes
+2026-06-13 16:20:22 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: can't compare offset-naive and offset-aware datetimes
+2026-06-13 16:20:22 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: can't compare offset-naive and offset-aware datetimes
+2026-06-13 16:20:22 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: can't compare offset-naive and offset-aware datetimes
+2026-06-13 16:20:23 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:20:23 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:20:23 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:20:23 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:20:23 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:20:23 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - booking_functions:297 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 12:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:26:24 - booking_functions:297 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 12:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:26:24 - booking_functions:297 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 12:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:26:24 - booking_functions:297 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 12:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:26:24 - booking_functions:297 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 12:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:26:24 - booking_functions:297 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 12:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:26:24 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - booking_functions:148 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:26:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:15 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 16:28:15 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 16:28:15 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 16:28:15 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 16:28:15 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 16:28:15 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 16:28:38 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:28:38 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:28:38 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:28:38 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:28:38 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:28:38 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-13 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:28:38 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:28:38 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:29:45 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:29:45 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:29:45 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:29:45 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:29:45 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 21:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:29:45 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:29:45 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 19:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:33:57 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 19:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:33:57 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 19:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:33:57 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 19:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:33:57 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 19:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:33:57 - booking_functions:302 - CRITICAL - Ошибка при получении свободных слотов для мастера ID 1 на дату 2026-06-14 19:19:59.339000 и услугу ID 1: 'NoneType' object has no attribute 'start_of_lunch'
+2026-06-13 16:33:57 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:33:57 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:34:25 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: (psycopg2.errors.NumericValueOutOfRange) ОШИБКА:  значение "75373654020" вне диапазона для типа integer
+LINE 1: ...T19:19:59.339000'::timestamp, 'даних', 'низамов', '753736540...
+                                                             ^
+
+[SQL: INSERT INTO books (id_master, id_service, date_time, name, surname, number, email, status) VALUES (%(id_master)s, %(id_service)s, %(date_time)s, %(name)s, %(surname)s, %(number)s, %(email)s, %(status)s) RETURNING books.id]
+[parameters: {'id_master': 1, 'id_service': 1, 'date_time': datetime.datetime(2026, 6, 15, 19, 19, 59, 339000), 'name': 'даних', 'surname': 'низамов', 'number': '75373654020', 'email': 'user@example.com', 'status': 'В ожидании'}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+2026-06-13 16:34:25 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: (psycopg2.errors.NumericValueOutOfRange) ОШИБКА:  значение "75373654020" вне диапазона для типа integer
+LINE 1: ...T19:19:59.339000'::timestamp, 'даних', 'низамов', '753736540...
+                                                             ^
+
+[SQL: INSERT INTO books (id_master, id_service, date_time, name, surname, number, email, status) VALUES (%(id_master)s, %(id_service)s, %(date_time)s, %(name)s, %(surname)s, %(number)s, %(email)s, %(status)s) RETURNING books.id]
+[parameters: {'id_master': 1, 'id_service': 1, 'date_time': datetime.datetime(2026, 6, 15, 19, 19, 59, 339000), 'name': 'даних', 'surname': 'низамов', 'number': '75373654020', 'email': 'user@example.com', 'status': 'В ожидании'}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+2026-06-13 16:34:25 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: (psycopg2.errors.NumericValueOutOfRange) ОШИБКА:  значение "75373654020" вне диапазона для типа integer
+LINE 1: ...T19:19:59.339000'::timestamp, 'даних', 'низамов', '753736540...
+                                                             ^
+
+[SQL: INSERT INTO books (id_master, id_service, date_time, name, surname, number, email, status) VALUES (%(id_master)s, %(id_service)s, %(date_time)s, %(name)s, %(surname)s, %(number)s, %(email)s, %(status)s) RETURNING books.id]
+[parameters: {'id_master': 1, 'id_service': 1, 'date_time': datetime.datetime(2026, 6, 15, 19, 19, 59, 339000), 'name': 'даних', 'surname': 'низамов', 'number': '75373654020', 'email': 'user@example.com', 'status': 'В ожидании'}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+2026-06-13 16:34:25 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: (psycopg2.errors.NumericValueOutOfRange) ОШИБКА:  значение "75373654020" вне диапазона для типа integer
+LINE 1: ...T19:19:59.339000'::timestamp, 'даних', 'низамов', '753736540...
+                                                             ^
+
+[SQL: INSERT INTO books (id_master, id_service, date_time, name, surname, number, email, status) VALUES (%(id_master)s, %(id_service)s, %(date_time)s, %(name)s, %(surname)s, %(number)s, %(email)s, %(status)s) RETURNING books.id]
+[parameters: {'id_master': 1, 'id_service': 1, 'date_time': datetime.datetime(2026, 6, 15, 19, 19, 59, 339000), 'name': 'даних', 'surname': 'низамов', 'number': '75373654020', 'email': 'user@example.com', 'status': 'В ожидании'}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+2026-06-13 16:34:25 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: (psycopg2.errors.NumericValueOutOfRange) ОШИБКА:  значение "75373654020" вне диапазона для типа integer
+LINE 1: ...T19:19:59.339000'::timestamp, 'даних', 'низамов', '753736540...
+                                                             ^
+
+[SQL: INSERT INTO books (id_master, id_service, date_time, name, surname, number, email, status) VALUES (%(id_master)s, %(id_service)s, %(date_time)s, %(name)s, %(surname)s, %(number)s, %(email)s, %(status)s) RETURNING books.id]
+[parameters: {'id_master': 1, 'id_service': 1, 'date_time': datetime.datetime(2026, 6, 15, 19, 19, 59, 339000), 'name': 'даних', 'surname': 'низамов', 'number': '75373654020', 'email': 'user@example.com', 'status': 'В ожидании'}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+2026-06-13 16:34:25 - booking_functions:153 - CRITICAL - Неожиданная ошибка при создании бронирования: (psycopg2.errors.NumericValueOutOfRange) ОШИБКА:  значение "75373654020" вне диапазона для типа integer
+LINE 1: ...T19:19:59.339000'::timestamp, 'даних', 'низамов', '753736540...
+                                                             ^
+
+[SQL: INSERT INTO books (id_master, id_service, date_time, name, surname, number, email, status) VALUES (%(id_master)s, %(id_service)s, %(date_time)s, %(name)s, %(surname)s, %(number)s, %(email)s, %(status)s) RETURNING books.id]
+[parameters: {'id_master': 1, 'id_service': 1, 'date_time': datetime.datetime(2026, 6, 15, 19, 19, 59, 339000), 'name': 'даних', 'surname': 'низамов', 'number': '75373654020', 'email': 'user@example.com', 'status': 'В ожидании'}]
+(Background on this error at: https://sqlalche.me/e/20/9h9h)
+2026-06-13 16:34:25 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:34:25 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:34:25 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:34:25 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:34:25 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:34:25 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-13 16:39:16 - get_db:15 - CRITICAL - Ошибка базы данных: 404: Мастер не найден
+2026-06-13 16:39:16 - get_db:15 - CRITICAL - Ошибка базы данных: 404: Мастер не найден
+2026-06-13 16:39:16 - get_db:15 - CRITICAL - Ошибка базы данных: 404: Мастер не найден
+2026-06-13 16:39:16 - get_db:15 - CRITICAL - Ошибка базы данных: 404: Мастер не найден
+2026-06-13 16:39:16 - get_db:15 - CRITICAL - Ошибка базы данных: 404: Мастер не найден
+2026-06-13 16:39:16 - get_db:15 - CRITICAL - Ошибка базы данных: 404: Мастер не найден
+2026-06-13 17:38:23 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:38:23 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:38:23 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:38:23 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:38:23 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:38:23 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:39:29 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:39:29 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:39:29 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:39:29 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:39:29 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:39:29 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:40:00 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:40:00 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:40:00 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:40:00 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:40:00 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:40:00 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 17:54:30 - get_db:15 - CRITICAL - Ошибка базы данных: 401: Неверное имя пользователя или пароль
+2026-06-13 17:54:30 - get_db:15 - CRITICAL - Ошибка базы данных: 401: Неверное имя пользователя или пароль
+2026-06-13 17:54:30 - get_db:15 - CRITICAL - Ошибка базы данных: 401: Неверное имя пользователя или пароль
+2026-06-13 17:54:30 - get_db:15 - CRITICAL - Ошибка базы данных: 401: Неверное имя пользователя или пароль
+2026-06-13 17:54:30 - get_db:15 - CRITICAL - Ошибка базы данных: 401: Неверное имя пользователя или пароль
+2026-06-13 17:54:30 - get_db:15 - CRITICAL - Ошибка базы данных: 401: Неверное имя пользователя или пароль
+2026-06-13 17:54:55 - get_db:15 - CRITICAL - Ошибка базы данных: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'password'), 'msg': 'String should have at least 8 characters', 'input': 'test123', 'ctx': {'min_length': 8}}
+
+  File "D:\barbershop_booking\barbershop_booking\app\routers\admin.py", line 24, in create_master
+    POST /admin/create_master
+2026-06-13 17:54:55 - get_db:15 - CRITICAL - Ошибка базы данных: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'password'), 'msg': 'String should have at least 8 characters', 'input': 'test123', 'ctx': {'min_length': 8}}
+
+  File "D:\barbershop_booking\barbershop_booking\app\routers\admin.py", line 24, in create_master
+    POST /admin/create_master
+2026-06-13 17:54:55 - get_db:15 - CRITICAL - Ошибка базы данных: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'password'), 'msg': 'String should have at least 8 characters', 'input': 'test123', 'ctx': {'min_length': 8}}
+
+  File "D:\barbershop_booking\barbershop_booking\app\routers\admin.py", line 24, in create_master
+    POST /admin/create_master
+2026-06-13 17:54:55 - get_db:15 - CRITICAL - Ошибка базы данных: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'password'), 'msg': 'String should have at least 8 characters', 'input': 'test123', 'ctx': {'min_length': 8}}
+
+  File "D:\barbershop_booking\barbershop_booking\app\routers\admin.py", line 24, in create_master
+    POST /admin/create_master
+2026-06-13 17:54:55 - get_db:15 - CRITICAL - Ошибка базы данных: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'password'), 'msg': 'String should have at least 8 characters', 'input': 'test123', 'ctx': {'min_length': 8}}
+
+  File "D:\barbershop_booking\barbershop_booking\app\routers\admin.py", line 24, in create_master
+    POST /admin/create_master
+2026-06-13 17:54:55 - get_db:15 - CRITICAL - Ошибка базы данных: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'password'), 'msg': 'String should have at least 8 characters', 'input': 'test123', 'ctx': {'min_length': 8}}
+
+  File "D:\barbershop_booking\barbershop_booking\app\routers\admin.py", line 24, in create_master
+    POST /admin/create_master
+2026-06-13 21:26:28 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:26:28 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:26:28 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:26:28 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:26:28 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:26:28 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:39:56 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:44:32 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:44:32 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:44:32 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:44:32 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:44:32 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:44:32 - get_db:15 - CRITICAL - Ошибка базы данных: 409: Выбранное время уже забронировано
+2026-06-13 21:45:53 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:45:53 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:45:53 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:45:53 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:45:53 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:45:53 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:46:47 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:46:47 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:46:47 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:46:47 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:46:47 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время
+2026-06-13 21:46:47 - get_db:15 - CRITICAL - Ошибка базы данных: 400: Нельзя забронировать на прошедшее время

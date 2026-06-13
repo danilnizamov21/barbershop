@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 import logging
 
 from fastapi import Depends
@@ -19,6 +19,16 @@ from app.models.schedules import Schedules
 from app.models.service import Services
 from app.schemas.book import Create_Book
 from app.schemas.services import MastersWithService, ServicesFromMaster
+
+UTC_PLUS_4 = timezone(timedelta(hours=4))
+
+def normalize_to_utc4(value):
+    if isinstance(value, str):
+        value = datetime.strptime(value, "%Y-%m-%d %H:%M")
+    if value.tzinfo is None:
+        return value.replace(tzinfo=UTC_PLUS_4)
+    return value.astimezone(UTC_PLUS_4)
+
 configure_logging()
 class BookingFunctions:
     def __init__(self, session: Session = Depends(get_database)):
@@ -88,17 +98,12 @@ class BookingFunctions:
                 raise ServiceNotFoundError()
             
             
-            if isinstance(payload.date_time, str):
-                booking_time = datetime.strptime(payload.date_time, "%Y-%m-%d %H:%M")
-            else:
-                booking_time = payload.date_time
-            
-            if booking_time < datetime.now():
+            booking_time_aware = normalize_to_utc4(payload.date_time)
+            if booking_time_aware < datetime.now(UTC_PLUS_4):
                 raise InvalidBookingError("Нельзя забронировать на прошедшее время")
-            
-           
-            if hasattr(payload.date_time, 'tzinfo') and payload.date_time.tzinfo:
-                payload.date_time = payload.date_time.replace(tzinfo=None)
+
+            booking_time = booking_time_aware.replace(tzinfo=None)
+            payload.date_time = booking_time
             
             existing = self.session.query(Books).filter(
                 Books.id_master == payload.id_master,
@@ -114,7 +119,7 @@ class BookingFunctions:
             days_ru = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
             res = obj_a.get_free_slots(payload.id_master, payload.date_time, payload.id_service, days_ru[day_number])
             
-            # Ищем доступный слот
+            # мщем доступный слот
             slot_found = False
             for slot in res:
                 if slot["start"] <= booking_time <= slot["end"]:
