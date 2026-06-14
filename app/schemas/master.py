@@ -17,3 +17,8 @@ class AddMasterService(BaseModel):
     id_service: int
     added_value: int | None
     time: int | None
+
+class UpdateServiceMaster(BaseModel):
+    id_service: int
+    added_value: int | None
+    time: int | None

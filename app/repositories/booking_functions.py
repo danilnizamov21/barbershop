@@ -20,8 +20,8 @@ from app.models.service import Services
 from app.schemas.book import Create_Book
 from app.schemas.services import MastersWithService, ServicesFromMaster
 
-UTC_PLUS_4 = timezone(timedelta(hours=4))
-
+UTC_PLUS_4 = timezone(timedelta(hours=0))
+ACTIVE_STATUSES = ["В ожидании", "Подтверждено", "Выполнено"]
 def normalize_to_utc4(value):
     if isinstance(value, str):
         value = datetime.strptime(value, "%Y-%m-%d %H:%M")
@@ -122,7 +122,7 @@ class BookingFunctions:
             # мщем доступный слот
             slot_found = False
             for slot in res:
-                if slot["start"] <= booking_time <= slot["end"]:
+                if slot["start"] <= booking_time < slot["end"]:
                     slot_found = True
                     break
             
@@ -158,6 +158,7 @@ class SchedulesFunctions:
         self.session = session
 
     def get_appointments(self, date, id_master):
+        
         try:
             if isinstance(date, str):
                 target_date = datetime.strptime(date, "%Y-%m-%d").date()
@@ -170,7 +171,8 @@ class SchedulesFunctions:
             appointments = self.session.query(Books).filter(
                 Books.date_time >= start_of_day,
                 Books.date_time <= end_of_day,
-                Books.id_master == id_master
+                Books.id_master == id_master,
+                Books.status.in_(ACTIVE_STATUSES)
             ).all()
 
             
@@ -266,7 +268,7 @@ class SchedulesFunctions:
                         })
                     current_start += timedelta(minutes=time_required)  # type: ignore
             
-            for i in range(len(get_appointments) - 1):
+            for i in range(len(get_appointments)-1):
                 current_appointment_end = get_appointments[i]["end"]
                 next_appointment_start = get_appointments[i + 1]["start"]
                 

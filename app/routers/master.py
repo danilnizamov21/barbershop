@@ -6,7 +6,7 @@ from app.repositories.master_functions import MasterFunctions
 from app.schemas.book import Create_Book
 from sqlalchemy.orm import Session
 from app.repositories.auth import auth
-from app.schemas.master import AddMasterService, Create_Schedule, Update_Schedule
+from app.schemas.master import AddMasterService, Create_Schedule, Update_Schedule, UpdateServiceMaster
 
 router = APIRouter()
 
@@ -29,8 +29,18 @@ def delete_schedule(weekday: str, sd: MasterFunctions = Depends(),user_data=Depe
 def get_schedule(sd: MasterFunctions = Depends(),user_data=Depends(auth.access_token_required)):
     user_id = int(user_data.sub)
     return sd.get_schedule(user_id)
-
+#добавить услугу которую мастер умеет выполнять
 @router.post("/add_service", dependencies=[Depends(auth.access_token_required)])
 def add_service_to_master(payload: AddMasterService, mf: MasterFunctions = Depends(), user_data=Depends(auth.access_token_required)):
     user_id = int(user_data.sub)
     return mf.add_service_to_master(payload, user_id)
+#работа с записями
+@router.post("/change_book_status", dependencies=[Depends(auth.access_token_required)])
+def change_book_status(book_id: int, status: str,mf: MasterFunctions = Depends(),user_data=Depends(auth.access_token_required)):
+    user_id = int(user_data.sub)
+    return mf.change_record_status(user_id, book_id, status)
+
+@router.put("/update_service",dependencies=[Depends(auth.access_token_required)])
+def update_service(payload:UpdateServiceMaster,mf: MasterFunctions = Depends(),user_data=Depends(auth.access_token_required)):
+    user_id = int(user_data.sub)
+    return mf.update_service(user_id, payload)

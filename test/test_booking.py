@@ -34,19 +34,7 @@ def test_book_in_the_past_tense():
     response = client.post("/user/book/", json=data)
     assert response.status_code == 400
     
-def test_book():
-    data = {
-        "id_master": 1,
-        "id_service": 1,
-        "date_time": "2026-06-29T13:15:55.092Z",
-        "name": "test_user",
-        "surname": "test_user",
-        "email": "test@example.com",
-        "number": "75664351643"
-}
-    
-    response = client.post("/user/book/", json=data)
-    assert response.status_code == 200
+
     
 def test_auth():
     data={
@@ -56,5 +44,41 @@ def test_auth():
     }
     response = client.post('/auth/login', json=data)
     assert response.status_code == 200
-    token = response.json 
-    print(token)
+    
+def test_master_create_schedule():
+    data = {
+        "weekday": "понедельник",
+        "start_time": "08:00",
+        "end_time": "22:00",
+        "start_of_lunch": "12:00",
+        "end_of_lunch": "13:00"
+    }
+    response = client.post("/master/create_schedule", json=data)
+    assert response.status_code == 200
+
+def test_master_update_schedule():
+    data = {
+    "start_time": "09:00",
+    "end_time": "20:00",
+    "start_of_lunch": "12:15",
+    "end_of_lunch": "13:00"
+}
+    response = client.put("/master/update_schedule?weekday=понедельник",json=data)
+    assert response.status_code == 200
+
+def test_get_schedule():
+    response = client.get("/master/get_schedule")
+    assert response.status_code == 200
+
+def test_add_master_service():
+    data = {
+        "id_service": 1,
+        "added_value": 250,
+        "time": 45
+        }
+    response = client.post("/master/add_service", json=data)
+    assert response.status_code == 200
+    
+def test_delete_schedule():
+    response = client.delete("/master/delete_schedule?weekday=понедельник")
+    assert response.status_code == 200

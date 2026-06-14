@@ -9,13 +9,14 @@ from app.core.exceptions import (
     MasterNotFoundError
 )
 from sqlalchemy.orm import Session
-from fastapi import Depends
+from fastapi import Depends,HTTPException
 from app.core.log import configure_logging
 from app.models.schedules import Schedules
 from app.models.masters_service import MastersServices 
 from app.models.masters import Master
 from app.models.service import Services
-from app.schemas.master import AddMasterService, Create_Schedule, Update_Schedule
+from app.models.books import Books
+from app.schemas.master import AddMasterService, Create_Schedule, Update_Schedule, UpdateServiceMaster
 configure_logging()
 class MasterFunctions:
     def __init__(self, session: Session = Depends(get_database)):
@@ -133,3 +134,48 @@ class MasterFunctions:
             self.session.rollback()
             logging.critical(f"Ошибка при добавлении услуги к мастеру ID {master_id}: {e}")
             raise DatabaseError()
+    def get_all_books(self, master_id: int):
+        try:
+            books = self.session.query(Books).filter(Books.id_master == master_id).all()
+        except Exception as e:
+            logging.warning(f"Ошибка при попытке получить все записи для мастера с ID {master_id} ошибка: {e}")
+    def change_record_status(self, master_id: int, book_id:int, status:str):
+        try:
+            book = self.session.query(Books).filter(Books.id == book_id).first()
+            if not book:
+                logging.warning(f"запись с id {book_id} не найдена")
+                raise ValueError("Запись не найдена")
+            if book.id_master != master_id:
+                logging.warning(f"мастер {master_id} не является владельцем записи {book_id}")
+                raise PermissionError("у вас нет прав на изменение этой записи")
+            old_status = book.status
+            book.status = status
+
+            self.session.commit()
+            self.session.refresh(book)
+            logging.info(f"Статус услуги изменен с {old_status} на {status}")
+            return {"message": "статус изменен"}
+        except Exception as e:
+            
+            self.session.rollback()
+            logging.warning(f"Ошибка при изменее статуса услги - {book_id} : {e} ")
+    def update_service(self,master_id: int, payload:  UpdateServiceMaster):
+        try:
+            service_for_update = self.session.query(MastersServices).filter(MastersServices.id_master == master_id, MastersServices.id_service == payload.id_service).first()
+            if service_for_update is None:
+                raise HTTPException(status_code=404, detail="услуга не найдена")
+            service_for_update.added_value = payload.added_value
+            service_for_update.time = payload.time
+            self.session.commit()
+            self.session.refresh(service_for_update)
+            logging.info(f"услуга: {payload.id_service} обновлена")
+            return{"message":"услуга обновлена"}
+        except Exception as e:
+            self.session.rollback()
+            logging.warning(f"Ошибка при обновлении услуги-{payload.id_service} мастера-{master_id} ошибка - {e}")
+    def delete_service(self, master_id: int, id_service: int):
+        try: 
+            service_for_delete = self.session.query(MastersServices).filter(MastersServices.id_master == master_id, MastersServices.id_service == id_service).first
+            if not service_for_delete:
+                raise HTTPException(status_code=404, detail="Услуга не найдена у данного мастера")
+            #TODO: доделать логику удаление добавить к модели MastersService колонку статуса(активно: неактивно)
