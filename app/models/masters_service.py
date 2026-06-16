@@ -9,5 +9,5 @@ class MastersServices(Base):
     id_service = Column(Integer,ForeignKey("services.id"))
     added_value = Column(Integer,default=0)
     time = Column(Integer,default=0)
-    
+    status = Column(Integer, default=1) #статус активности услуги у мастера, сделано для удалении так как у записи и услуг мастера есть связь, нельзя удалить услугу если на нее еще есть запись
     

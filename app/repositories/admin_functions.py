@@ -8,10 +8,12 @@ from app.core.exceptions import (
     DatabaseError
 )
 from app.models.masters import Master
+from app.models.service import Services
 from app.repositories.auth import hash_pass
 from sqlalchemy.orm import Session
 from app.core.log import configure_logging
 from app.schemas.admin import Create_Admin
+from app.schemas.services import Create_Update_Service
 configure_logging()
 class AdminFunctions:
     def __init__(self, session: Session = Depends(get_database)): # type: ignore
@@ -77,4 +79,24 @@ class AdminFunctions:
             logging.critical(f"ошибка при удалении мастера с ID {master_id}: {e}")
             self.session.rollback()
             raise DatabaseError()
-        
+    def add_new_service(self, sub: int, payload:Create_Update_Service):
+        try:
+            role = self.check_role(sub)
+            if role != 1:
+                raise PermissionDeniedError()
+            new_service = Services(
+                name = payload.name,
+                priсe = payload.price,
+                lead_time = payload.lead_time
+            )
+            self.session.add(new_service)
+            self.session.commit()
+            return {"message": "master deleted"}
+        except MasterNotFoundError:
+            logging.warning(f"Мастер с ID {master_id} не найден для удаления.")
+            self.session.rollback()
+            raise
+        except Exception as e:
+            logging.critical(f"ошибка при удалении мастера с ID {master_id}: {e}")
+            self.session.rollback()
+            raise DatabaseError()

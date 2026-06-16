@@ -37,7 +37,10 @@ class BookingFunctions:
 
     def get_all_masters(self):
         try:
-            return self.session.query(Master).all()
+            all_masters = self.session.query(Master).filter(Master.status == 1).all()
+            if not all_masters :
+                return {"message":"мастера отсутсвуют"}
+            return all_masters
         except Exception as e:
             logging.critical(f"Ошибка при получении всех мастеров: {e}")
             raise DatabaseError()
@@ -51,7 +54,7 @@ class BookingFunctions:
 
     def get_master_services(self, id: int):
         try:
-            get_masters_services_table = self.session.query(MastersServices).filter(MastersServices.id_master==id).all() #переменная для получения промежуточной таблицы так кака в ней храним id причвески и id парикмахера
+            get_masters_services_table = self.session.query(MastersServices).filter(MastersServices.id_master==id, MastersServices.status == 1).all() #переменная для получения промежуточной таблицы так кака в ней храним id причвески и id парикмахера
             result = []
             for ms in get_masters_services_table:
                 service = self.session.query(Services).filter(Services.id == ms.id_service).first()
@@ -67,12 +70,12 @@ class BookingFunctions:
             raise ServiceNotFoundError()
 
     def get_service_masters(self, id: int):
-        masters_services = self.session.query(MastersServices).filter(MastersServices.id_service==id).all()
+        masters_services = self.session.query(MastersServices).filter(MastersServices.id_service==id, MastersServices.status == 1).all()
         try:
             service = self.session.query(Services).filter(Services.id==id).first()
             result = []
             for ms in masters_services:
-                master = self.session.query(Master).filter(Master.id == ms.id_master).first()
+                master = self.session.query(Master).filter(Master.id == ms.id_master, Master.status == 1).first()
                 if master: 
                     result.append(MastersWithService(
                         name=master.name, # type: ignore

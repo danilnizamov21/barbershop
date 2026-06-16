@@ -28,7 +28,7 @@ def get_services_masters(id: int, bf:BookingFunctions=Depends()):
 
 @router.get("schedule_master/{id}")
 def get_schedule_master(id:int):
-    return "Расписание мастера"
+    return "Расписание мастера" #TODO: это точно надо заменить прописать функцию для выдачи расписания
 
 @router.post("/book")
 def book(payload: Create_Book, bf:BookingFunctions=Depends()):

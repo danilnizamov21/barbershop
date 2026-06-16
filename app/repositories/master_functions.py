@@ -173,9 +173,24 @@ class MasterFunctions:
         except Exception as e:
             self.session.rollback()
             logging.warning(f"Ошибка при обновлении услуги-{payload.id_service} мастера-{master_id} ошибка - {e}")
-    def delete_service(self, master_id: int, id_service: int):
+
+    def change_status_for_service(self, master_id: int, id_service: int, new_status: int):
         try: 
-            service_for_delete = self.session.query(MastersServices).filter(MastersServices.id_master == master_id, MastersServices.id_service == id_service).first
+            service_for_delete = self.session.query(MastersServices).filter(MastersServices.id_master == master_id, MastersServices.id_service == id_service).first()
             if not service_for_delete:
                 raise HTTPException(status_code=404, detail="Услуга не найдена у данного мастера")
-            #TODO: доделать логику удаление добавить к модели MastersService колонку статуса(активно: неактивно)
+            
+            service_for_delete.status = new_status
+            self.session.commit()
+            self.session.refresh(service_for_delete)
+
+            logging.info(f"Мастер: {master_id} изменил статус услуги {id_service} на {new_status}")
+            
+            return{"message": "статус услуги изменен"}
+        except Exception as e:
+            logging.critical(f"Не получилось изменить статус услуги - Мастер:{master_id} Услуга:{id_service} Стаус{new_status} Ошибка:{e}")
+            self.session.rollback()
+            raise DatabaseError
+            
+    
+    

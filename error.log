@@ -494,3 +494,31 @@ LINE 1: ...T19:19:59.339000'::timestamp, 'даних', 'низамов', '753736
 2026-06-14 16:09:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
 2026-06-14 16:09:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
 2026-06-14 16:09:24 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:05:44 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:05:44 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:05:44 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:05:44 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:05:44 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:05:44 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:05:44 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:05:44 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:05:44 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:05:44 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:05:44 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:05:44 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:05:44 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:05:44 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:06:48 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:06:48 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:06:48 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:06:48 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:06:48 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:06:48 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:06:48 - master_functions:188 - CRITICAL - Не получилось удалить услугу - Мастер:1 Услуга:1 Ошибка:'method' object has no attribute 'status' and no __dict__ for setting new attributes
+2026-06-15 22:06:48 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:06:48 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:06:48 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:06:48 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:06:48 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:06:48 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже
+2026-06-15 22:06:48 - get_db:15 - CRITICAL - Ошибка базы данных: 500: Ошибка базы данных. Попробуйте позже

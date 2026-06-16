@@ -11,3 +11,7 @@ class ServicesFromMaster(BaseModel):
     price: int
     time: int
 
+class Create_Update_Service(BaseModel):
+    name: str = Field(...,min_length=1, max_length=50)
+    price: int
+    lead_time: int
