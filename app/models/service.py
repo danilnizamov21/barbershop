@@ -7,4 +7,4 @@ class Services(Base):
     name = Column(String)
     price = Column(Integer,nullable=False)
     lead_time = Column(Integer)
-    status = Column(Integer, nullable=False, default=1)
+    status = Column(Integer,default=1)

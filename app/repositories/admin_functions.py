@@ -1,11 +1,13 @@
 import logging
+from typing import Optional
 
-from fastapi import Depends
+from fastapi import Depends, HTTPException
 from app.core.get_db import get_database
 from app.core.exceptions import (
     PermissionDeniedError,
     MasterNotFoundError,
-    DatabaseError
+    DatabaseError,
+    ServiceNotFoundError
 )
 from app.models.masters import Master
 from app.models.service import Services
@@ -86,17 +88,53 @@ class AdminFunctions:
                 raise PermissionDeniedError()
             new_service = Services(
                 name = payload.name,
-                priсe = payload.price,
+                price = payload.price,
                 lead_time = payload.lead_time
             )
             self.session.add(new_service)
             self.session.commit()
-            return {"message": "master deleted"}
-        except MasterNotFoundError:
-            logging.warning(f"Мастер с ID {master_id} не найден для удаления.")
-            self.session.rollback()
-            raise
+            return {"message": f"service create {new_service}"}
         except Exception as e:
-            logging.critical(f"ошибка при удалении мастера с ID {master_id}: {e}")
+            logging.critical(f"ошибка при создании услуги с данными {payload.name, payload.price, payload.lead_time}: {e}")
             self.session.rollback()
             raise DatabaseError()
+        
+    def update_service(self, sub:int, service_id:int, payload:Create_Update_Service):
+        try:
+            role = self.check_role(sub)
+            if role != 1 :
+                raise PermissionDeniedError
+            service_for_update  = self.session.query(Services).filter(Services.id == service_id).first()
+            if service_for_update is None or False:
+                raise HTTPException(status_code=404, detail="услуга не найдена")
+            
+            service_for_update.name = payload.name
+            service_for_update.price = payload.price,
+            service_for_update.lead_time = payload.lead_time
+
+            self.session.commit()
+            self.session.refresh(service_for_update)
+        except Exception as e:
+            logging.critical(f"ошибка при обновлении услуги {service_id}: {e}")
+            self.session.rollback()
+            raise DatabaseError
+
+                    
+                
+        
+    def change_status_service(self, sub:int, service_id, status: int) -> None:
+        try:
+            role = self.check_role(sub)
+            if role != 1:
+                raise PermissionDeniedError
+            service_for_delete = self.session.query(Services).filter(Services.id == service_id).first()
+            if service_for_delete is None:
+                raise ServiceNotFoundError
+            service_for_delete.status = status
+            self.session.commit()
+            self.session.refresh(service_for_delete)
+        except Exception as e:
+            logging.critical(f"ошибка при изменении статуса услуги {service_id}: {e}")
+            self.session.rollback()
+            raise DatabaseError
+        
