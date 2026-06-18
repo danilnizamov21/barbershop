@@ -22,3 +22,10 @@ class UpdateServiceMaster(BaseModel):
     id_service: int
     added_value: int | None
     time: int | None
+
+class MasterResponse(BaseModel):
+    id: int
+    name: str
+    surname: str
+    class Config:
+        from_attributes = True

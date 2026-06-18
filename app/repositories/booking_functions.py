@@ -17,8 +17,10 @@ from app.models.masters import Master
 from app.models.masters_service import MastersServices
 from app.models.schedules import Schedules
 from app.models.service import Services
+from app.models.users import Users
 from app.schemas.book import Create_Book
 from app.schemas.services import MastersWithService, ServicesFromMaster
+from app.schemas.master import MasterResponse
 
 UTC_PLUS_4 = timezone(timedelta(hours=0))
 ACTIVE_STATUSES = ["В ожидании", "Подтверждено", "Выполнено"]
@@ -38,16 +40,20 @@ class BookingFunctions:
     def get_all_masters(self):
         try:
             all_masters = self.session.query(Master).filter(Master.status == 1).all()
+            
             if not all_masters :
                 return {"message":"мастера отсутсвуют"}
-            return all_masters
+            return [MasterResponse.model_validate(master) for master in all_masters]
         except Exception as e:
             logging.critical(f"Ошибка при получении всех мастеров: {e}")
             raise DatabaseError()
 
     def get_all_services(self):
         try:
-            return self.session.query(Services).all()
+            all_services = self.session.query(Services).filter(Services.status == 1).all()
+            if not all_services:
+                return {"message": "услуги отсутсвуют"}
+            return all_services
         except Exception as e:
             logging.critical(f"Ошибка при получении всех услуг: {e}")
             raise DatabaseError()
@@ -87,6 +93,20 @@ class BookingFunctions:
         except Exception as e:
             logging.critical(f"Ошибка при получении мастеров для услуги с ID {id}: {e}")
             raise MasterNotFoundError()
+    def user_crete(self, name_user:str, surname_user:str, number_user:str) -> None:
+        try:
+            user = self.session.query(Users).filter(Users.number == number_user).first()
+            if not user or user is None:
+                create_user = Users(
+                        name = name_user,
+                        surname = surname_user,
+                        number = number_user
+                )
+                self.session.add(create_user)
+                self.session.commit()
+                self.session.refresh(create_user)
+        except Exception as e:
+            logging.critical(f"ошибка в создании пользователя name:{name_user}, surname{surname_user}, number{number_user}: {e}")
 
     def create_booking(self, payload: Create_Book):
         try:
@@ -142,6 +162,7 @@ class BookingFunctions:
                 email=payload.email,
                 status="В ожидании"
             )
+            self.user_crete(payload.name, payload.surname, payload.number)
             self.session.add(new_booking)
             self.session.commit()
             self.session.refresh(new_booking)

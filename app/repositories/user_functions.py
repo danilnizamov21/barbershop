@@ -1,0 +1,36 @@
+from datetime import datetime, timedelta
+
+import pytz
+from sqlalchemy.orm import Session
+from fastapi import Depends,HTTPException
+from app.core.get_db import get_database
+from app.models.books import Books
+from app.models.comments import Comments
+from app.models.users import Users
+
+utc_now = datetime.now(pytz.UTC)
+ulyanovsk_time = utc_now + timedelta(hours=4)  # UTC+4
+CURRENT_DATE = ulyanovsk_time.date()
+class UserFunctions:
+    def __init__(self, session:Session=Depends(get_database)):
+        self.session = session
+    def check_user_number(self, number):
+        user = self.session.query(Users).filter(Users.number == number).first()
+        if not user:
+            return False
+        return user
+    def create_comment(self,number:str, comment:str):
+        try:
+            user = self.check_user_number(number)
+            if user == False:
+                return{"message":"Вы не записывались на наши услуги"}
+            comment = Comments(
+                    user_id = user.id,
+                    content = comment,
+                    timestamp = CURRENT_DATE
+            )
+            self.session.add(comment)
+            self.session.commit()
+            self.session.refresh(comment)
+        except Exception as e:
+            return {"message": "error"}
