@@ -3,7 +3,7 @@ from sqlalchemy import Column, ForeignKey, Integer, String,Time
 from sqlalchemy.orm import  relationship
 
 class Users(Base):
-    __teblename__ = "users"
+    __tablename__ = "users"
     id = Column(Integer, primary_key=True,autoincrement=True)
     name = Column(String,nullable=False)
     surname = Column(String,nullable=False)

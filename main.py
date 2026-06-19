@@ -1,10 +1,12 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 import uvicorn
 from app.core.session import engine, Base
 from app.routers.booking import router as booking
 from app.routers.master import router as master
 from app.routers.auth import router as auth
 from app.routers.admin import router as admin
+from app.routers.comment import router as comment
 from app.models.service import Services
 from app.models.masters import Master
 from app.models.masters_service import MastersServices
@@ -12,11 +14,11 @@ from app.models.books import Books
 from app.models.schedules import Schedules
 app = FastAPI()
 Base.metadata.create_all(bind=engine)
-
+app.mount("/photos", StaticFiles(directory="app/photos"), name="photos")
 app.include_router(booking,prefix="/user",tags=["User"])
 app.include_router(master,prefix="/master",tags=["Master"])
 app.include_router(auth,prefix="/auth",tags=["Auth"])
 app.include_router(admin,prefix="/admin",tags=["Admin"])
-
+app.include_router(comment,prefix="/comments",tags=["Comment"])
 if __name__ == "__main__":
     uvicorn.run("main:app", reload=True)

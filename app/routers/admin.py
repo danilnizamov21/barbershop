@@ -1,6 +1,6 @@
 import logging
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, UploadFile
 from app.core.log import configure_logging
 from app.repositories.admin_functions import AdminFunctions
 from app.repositories.auth import auth
@@ -56,3 +56,21 @@ def change_status_service(service_id:int,status:int,admin_functions: AdminFuncti
     except Exception as e:
         logging.critical(f"ошибка при вызове ручки изменении статуса услуги: {service_id}: {e}")
         return {"message": "update_service error"}
+
+@router.post("/save_photos",dependencies=[Depends(auth.access_token_required)])
+def save_photos(uploadfile:UploadFile,admin_functions: AdminFunctions = Depends(), user_data=Depends(auth.access_token_required)):
+    try:
+        user_id = int(user_data.sub)
+        photo_id =admin_functions.save_photos(user_id, uploadfile)
+    
+        if photo_id:
+            return {"id": photo_id, "message": "Загружено"}
+    except Exception as e:
+        return None
+    
+@router.get("/get_all_photos")
+def get_all_photos(service: AdminFunctions=Depends()):
+    try: 
+        return service.get_all_photos()
+    except:
+        return None

@@ -1,5 +1,6 @@
 import logging
 from typing import Optional
+import uuid
 
 from fastapi import Depends, HTTPException
 from app.core.get_db import get_database
@@ -9,7 +10,10 @@ from app.core.exceptions import (
     DatabaseError,
     ServiceNotFoundError
 )
+import os
+from pathlib import Path
 from app.models.masters import Master
+from app.models.photos import Photos
 from app.models.service import Services
 from app.repositories.auth import hash_pass
 from sqlalchemy.orm import Session
@@ -17,6 +21,8 @@ from app.core.log import configure_logging
 from app.schemas.admin import Create_Admin
 from app.schemas.services import Create_Update_Service
 configure_logging()
+
+UPLOAD_FOLDER = "app/photos"
 class AdminFunctions:
     def __init__(self, session: Session = Depends(get_database)): # type: ignore
         logging.info("Инициализация репозитория AdminFunctions с сессией базы данных.")
@@ -138,3 +144,37 @@ class AdminFunctions:
             self.session.rollback()
             raise DatabaseError
         
+    
+    def save_photos(self, sub:int,file):
+        try:
+            role = self.check_role(sub)
+            if role != 1:
+                raise PermissionDeniedError
+
+            Path(UPLOAD_FOLDER).mkdir(parents=True, exist_ok=True)
+            ext = os.path.splitext(file.filename)[1]
+            unique_name = f"{uuid.uuid4().hex}{ext}"
+            filepath = os.path.join(UPLOAD_FOLDER, unique_name)
+            
+            with open(filepath, 'wb') as f:
+                f.write(file.file.read())
+            web_path = filepath.replace('\\', '/')
+            photo = Photos(
+                filename=unique_name,
+                filepath=web_path
+            )
+            self.session.add(photo)
+            self.session.commit()
+            
+            return photo.id
+        except Exception as e:
+            self.session.rollback()
+            return None
+    
+    def get_all_photos(self):
+        try:
+            photos = self.session.query(Photos).all()
+            
+            return photos
+        except Exception as e:
+            return []

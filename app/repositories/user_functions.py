@@ -32,5 +32,21 @@ class UserFunctions:
             self.session.add(comment)
             self.session.commit()
             self.session.refresh(comment)
+            return{"message":"Коммментарий оставлен"}
         except Exception as e:
             return {"message": "error"}
+        
+    def get_all_comments(self):
+        try:
+            comments = self.session.query(Comments).all()
+            result = []
+            for comment in comments:
+                result.append({
+                    "id": comment.id,
+                    "content": comment.content,
+                    "timestamp": comment.timestamp,
+                    "author_name": f"{comment.users.name} {comment.users.surname}" if comment.users else "Unknown"
+                })
+            return result
+        except Exception as e:
+            return {"message":"error"}
