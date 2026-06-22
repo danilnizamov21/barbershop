@@ -3,7 +3,7 @@ import logging
 from fastapi import APIRouter, Depends, Response
 from app.core.get_db import get_database
 from app.models.books import Books
-from app.repositories.auth import Auth
+from app.services.auth import Auth
 from app.core.log import configure_logging
 from app.schemas.admin import Login
 router = APIRouter()

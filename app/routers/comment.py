@@ -1,4 +1,4 @@
-from app.repositories.user_functions import UserFunctions
+from app.services.user_functions import UserFunctions
 from fastapi import APIRouter, Depends
 router = APIRouter()
 

@@ -15,7 +15,7 @@ from pathlib import Path
 from app.models.masters import Master
 from app.models.photos import Photos
 from app.models.service import Services
-from app.repositories.auth import hash_pass
+from app.services.auth import hash_pass
 from sqlalchemy.orm import Session
 from app.core.log import configure_logging
 from app.schemas.admin import Create_Admin

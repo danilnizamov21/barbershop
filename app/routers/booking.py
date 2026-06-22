@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from app.core.get_db import get_database
 from app.models.books import Books
-from app.repositories.booking_functions import BookingFunctions, SchedulesFunctions
+from app.services.booking_functions import BookingFunctions, SchedulesFunctions
 from app.schemas.book import Create_Book
 from sqlalchemy.orm import Session
 router = APIRouter()

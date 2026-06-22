@@ -2,8 +2,8 @@ import logging
 
 from fastapi import APIRouter, Depends, UploadFile
 from app.core.log import configure_logging
-from app.repositories.admin_functions import AdminFunctions
-from app.repositories.auth import auth
+from app.services.admin_functions import AdminFunctions
+from app.services.auth import auth
 from app.schemas.admin import Create_Admin
 from app.schemas.services import Create_Update_Service
 

@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends
 from app.core.get_db import get_database
 from app.models.books import Books
-from app.repositories.booking_functions import BookingFunctions, SchedulesFunctions
-from app.repositories.master_functions import MasterFunctions
+from app.services.booking_functions import BookingFunctions, SchedulesFunctions
+from app.services.master_functions import MasterFunctions
 from app.schemas.book import Create_Book
 from sqlalchemy.orm import Session
-from app.repositories.auth import auth
+from app.services.auth import auth
 from app.schemas.master import AddMasterService, Create_Schedule, Update_Schedule, UpdateServiceMaster
 
 router = APIRouter()
