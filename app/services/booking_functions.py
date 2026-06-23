@@ -1,7 +1,8 @@
+import asyncio
 from datetime import date, datetime, timedelta, timezone
 import logging
 
-from fastapi import Depends
+from fastapi import BackgroundTasks, Depends
 from sqlalchemy.orm import Session
 from app.core.exceptions import (
     MasterNotFoundError, 
@@ -21,7 +22,7 @@ from app.models.users import Users
 from app.schemas.book import Create_Book
 from app.schemas.services import MastersWithService, ServicesFromMaster
 from app.schemas.master import MasterResponse
-
+from notifications_app.email_ntfns import EmailSchema, email_send
 UTC_PLUS_4 = timezone(timedelta(hours=0))
 ACTIVE_STATUSES = ["В ожидании", "Подтверждено", "Выполнено"]
 def normalize_to_utc4(value):
@@ -108,7 +109,7 @@ class BookingFunctions:
         except Exception as e:
             logging.critical(f"ошибка в создании пользователя name:{name_user}, surname{surname_user}, number{number_user}: {e}")
 
-    def create_booking(self, payload: Create_Book):
+    def create_booking(self, payload: Create_Book,background_tasks: BackgroundTasks):
         try:
            
             master = self.session.query(Master).filter(Master.id == payload.id_master).first()
@@ -166,6 +167,17 @@ class BookingFunctions:
             self.session.add(new_booking)
             self.session.commit()
             self.session.refresh(new_booking)
+
+            master_name_surnamee = self.session.query(Master).filter(Master.id == payload.id_master).first()
+            service_name = self.session.query(Services).filter(Services.id == payload.id_service).first()
+
+            email_data = EmailSchema(email=[payload.email],
+                                     date_time=payload.date_time,
+                                     user_name=payload.name,
+                                     master_name=f"{master_name_surnamee.name} {master_name_surnamee.surname}",
+                                     service_name=service_name.name,
+                                     )
+            background_tasks.add_task(asyncio.run, email_send(email_data))
             return new_booking
         
         except (MasterNotFoundError, ServiceNotFoundError, SlotNotAvailableError, InvalidBookingError):
@@ -176,7 +188,8 @@ class BookingFunctions:
             self.session.rollback()
             logging.critical(f"Неожиданная ошибка при создании бронирования: {e}")
             raise DatabaseError()
-
+        
+            
 class SchedulesFunctions:
     def __init__(self, session: Session = Depends(get_database)):
         self.session = session

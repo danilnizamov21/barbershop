@@ -12,11 +12,8 @@ from app.models.masters import Master
 from app.models.masters_service import MastersServices
 from app.models.books import Books
 from app.models.schedules import Schedules
-from fastapi import FastAPI
-from starlette.responses import JSONResponse
-from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
-from pydantic import EmailStr, BaseModel
-from typing import List
+
+
 
 
 
@@ -30,40 +27,17 @@ app.include_router(auth,prefix="/auth",tags=["Auth"])
 app.include_router(admin,prefix="/admin",tags=["Admin"])
 app.include_router(comment,prefix="/comments",tags=["Comment"])
 
-class EmailSchema(BaseModel):
-    email: List[EmailStr]
 
+from time import sleep
 
-conf = ConnectionConfig(
-    MAIL_USERNAME = "test.example90@mail.ru",      # Ваш email
-    MAIL_PASSWORD = "",  # Сгенерированный пароль
-    MAIL_FROM = "test.example90@mail.ru",
-    MAIL_PORT = 587,
-    MAIL_SERVER = "smtp.mail.ru",
-    MAIL_FROM_NAME = "barbershop",
-    MAIL_STARTTLS = True,  # Важно для SSL
-    MAIL_SSL_TLS = False,    # Включаем SSL
-    USE_CREDENTIALS = True,
-    VALIDATE_CERTS = False
-)
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
+scheduler = BackgroundScheduler(timezone="Europe/Samara")
 
-
-
-
-@app.post("/email")
-async def simple_send(email: EmailSchema) -> JSONResponse:
-    html = """<p>Hi this test mail, thanks for using Fastapi-mail</p> """
-
-    message = MessageSchema(
-        subject="Fastapi-Mail module",
-        recipients=email.dict().get("email"),
-        body=html,
-        subtype=MessageType.html)
-
-    fm = FastMail(conf)
-    await fm.send_message(message)
-    return JSONResponse(status_code=200, content={"message": "email has been sent"})
-
+ 
+scheduler.add_job(prompt, trigger=CronTrigger(hour=0,minute=0,timezone="Europe/Samara"))
+scheduler.start()
+ 
 
 if __name__ == "__main__":
     uvicorn.run("main:app", reload=True)

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, BackgroundTasks, Depends
 from app.core.get_db import get_database
 from app.models.books import Books
 from app.services.booking_functions import BookingFunctions, SchedulesFunctions
@@ -31,9 +31,10 @@ def get_schedule_master(id:int):
     return "Расписание мастера" #TODO: это точно надо заменить прописать функцию для выдачи расписания
 
 @router.post("/book")
-def book(payload: Create_Book, bf:BookingFunctions=Depends()):
+def book(payload: Create_Book,background_tasks: BackgroundTasks, bf:BookingFunctions=Depends()):
     new_booking = bf.create_booking(
-        payload=payload
+        payload=payload,
+        background_tasks=background_tasks
     )
     return {"message": "Бронирование успешно создано", "booking": new_booking}
     
