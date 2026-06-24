@@ -1,3 +1,4 @@
+from datetime import datetime
 import logging
 
 from fastapi import APIRouter, Depends, UploadFile
@@ -6,6 +7,7 @@ from app.services.admin_functions import AdminFunctions
 from app.services.auth import auth
 from app.schemas.admin import Create_Admin
 from app.schemas.services import Create_Update_Service
+from app.services.notification_service import NotificationService
 
 router = APIRouter()
 configure_logging()
@@ -74,3 +76,7 @@ def get_all_photos(service: AdminFunctions=Depends()):
         return service.get_all_photos()
     except:
         return None
+
+@router.get("/get_tokens")
+def get_tokens(date: datetime, ns: NotificationService = Depends()):
+    return ns.get_books(date)

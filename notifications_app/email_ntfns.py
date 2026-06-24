@@ -26,18 +26,8 @@ conf = ConnectionConfig(
     VALIDATE_CERTS = False
 )
 
-
-
-
-
-async def email_send(email: EmailSchema) -> JSONResponse:
-    date = email.date_time
-    time = date.strftime("%H:%M")
-    date_str = date.strftime("%d")  
-    date_only = date.date()   
-    day_number = date_only.weekday()
-    days_ru = ['понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу', 'воскресенье']
-    months_ru = {
+DAYS_RU = ['понедельник', 'вторник', 'среду', 'четверг', 'пятницу', 'субботу', 'воскресенье']
+MONTHS_RU = {
     "January": "Января",
     "February": "Февраля",
     "March": "Марта",
@@ -51,7 +41,39 @@ async def email_send(email: EmailSchema) -> JSONResponse:
     "November": "Ноября",
     "December": "Декабря"
     }
-    month_ru = months_ru[date.strftime("%B")]
+
+
+def format_datetime(dt:datetime):
+    return {
+        "time": dt.strftime("%H:%M"),
+        "day": dt.strftime("%d"),
+        "date":dt.date(),
+        "day_of_week": DAYS_RU[dt.weekday()],
+        "month": MONTHS_RU[dt.strftime("%B")]
+    }
+
+
+
+async def confirmation_by_mail(email: EmailSchema, token:str):
+    formatted=format_datetime(email.date_time)
+    html = f"""<p>ads</p>"""
+
+    message = MessageSchema(
+        subject="ПАРИКМАХЕРСКАЯ",
+        recipients=email.dict().get("email"), # type: ignore
+        body=html,
+        subtype=MessageType.html)
+    
+    fm = FastMail(conf)
+    await fm.send_message(message)
+    return JSONResponse(status_code=200, content={"message": "email has been sent"})
+
+
+async def email_send(email: EmailSchema) -> JSONResponse:
+ 
+    formatted=format_datetime(email.date_time)
+
+
 
     html = f"""
 <!DOCTYPE html>
@@ -320,9 +342,9 @@ async def email_send(email: EmailSchema) -> JSONResponse:
             
             <!-- Date & Time Box -->
             <div class="datetime-box">
-                <div class="day">📅 {days_ru[day_number]}</div>
-                <div class="date">{date_str} {month_ru}</div>
-                <div class="time">⏰ {time}</div>
+                <div class="day">📅 {formatted['day_of_week']}</div>
+                <div class="date">{formatted['day']} {formatted['month_ru']}</div>
+                <div class="time">⏰ {formatted['time']}</div>
             </div>
             
             <!-- Info Card -->
