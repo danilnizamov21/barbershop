@@ -1,8 +1,9 @@
 import logging
-from typing import Optional
+from typing import List, Optional
 import uuid
 
 from fastapi import Depends, HTTPException
+from sqlalchemy import Column
 from app.core.get_db import get_database
 from app.core.exceptions import (
     PermissionDeniedError,
@@ -27,20 +28,20 @@ class AdminFunctions:
     def __init__(self, session: Session = Depends(get_database)): # type: ignore
         logging.info("Инициализация репозитория AdminFunctions с сессией базы данных.")
         self.session = session
-    def check_role(self, sub: int):
+    def check_role(self, sub: int) -> str:
         try:
             user = self.session.query(Master).filter(Master.id == sub).first()
             logging.info(f"Пользователь с ID {sub} найден для проверки роли.")
             if user is None:
                 raise MasterNotFoundError()
-            return user.role
+            return user.role # type: ignore
         except MasterNotFoundError:
             logging.warning(f"Пользователь с ID {sub} не найден при проверке роли.")
             raise
         except Exception as e:
             logging.critical(f"Ошибка при проверке роли пользователя с ID {sub}: {e}")
             raise DatabaseError()
-    def create_master(self, payload: Create_Admin, sub: int):
+    def create_master(self, payload: Create_Admin, sub: int) -> dict[str,str]:
         try:
             role = self.check_role(sub)
             if role != 1:
@@ -65,7 +66,7 @@ class AdminFunctions:
             logging.critical(f" ошибка при создании мастера: {e}")
             self.session.rollback()
             raise DatabaseError()
-    def delete_master(self, master_id: int, sub: int):
+    def delete_master(self, master_id: int, sub: int) -> dict[str,str]:
         try:
             role = self.check_role(sub)
             if role != 1:
@@ -87,7 +88,7 @@ class AdminFunctions:
             logging.critical(f"ошибка при удалении мастера с ID {master_id}: {e}")
             self.session.rollback()
             raise DatabaseError()
-    def add_new_service(self, sub: int, payload:Create_Update_Service):
+    def add_new_service(self, sub: int, payload:Create_Update_Service) ->dict[str,str]:
         try:
             role = self.check_role(sub)
             if role != 1:
@@ -105,7 +106,7 @@ class AdminFunctions:
             self.session.rollback()
             raise DatabaseError()
         
-    def update_service(self, sub:int, service_id:int, payload:Create_Update_Service):
+    def update_service(self, sub:int, service_id:int, payload:Create_Update_Service)->None:
         try:
             role = self.check_role(sub)
             if role != 1 :
@@ -145,7 +146,7 @@ class AdminFunctions:
             raise DatabaseError
         
     
-    def save_photos(self, sub:int,file):
+    def save_photos(self, sub:int,file) -> Column[int] | None:
         try:
             role = self.check_role(sub)
             if role != 1:
@@ -171,7 +172,7 @@ class AdminFunctions:
             self.session.rollback()
             return None
     
-    def get_all_photos(self):
+    def get_all_photos(self) -> List[Photos] :
         try:
             photos = self.session.query(Photos).all()
             

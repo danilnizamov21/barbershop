@@ -1,7 +1,9 @@
-from fastapi import FastAPI
+from contextlib import asynccontextmanager
+
+from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 import uvicorn
-from app.core.session import engine, Base
+from app.core.session import SessionLocal, engine, Base
 from app.routers.booking import router as booking
 from app.routers.master import router as master
 from app.routers.auth import router as auth
@@ -16,12 +18,20 @@ from app.models.schedules import Schedules
 from app.services.notification_service import NotificationService
 
 
+from app.jobs.scheduler import start_scheduler, stop_scheduler
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    start_scheduler()
+
+    yield
+    stop_scheduler()
 
 
 
+app = FastAPI(lifespan=lifespan)
 
 
-app = FastAPI()
 Base.metadata.create_all(bind=engine)
 
 app.mount("/photos", StaticFiles(directory="app/photos"), name="photos")
@@ -33,15 +43,7 @@ app.include_router(admin,prefix="/admin",tags=["Admin"])
 app.include_router(comment,prefix="/comments",tags=["Comment"])
 
 
-# from time import sleep
-
-# from apscheduler.schedulers.background import BackgroundScheduler
-# from apscheduler.triggers.cron import CronTrigger
-# scheduler = BackgroundScheduler(timezone="Europe/Samara")
-
- 
-# scheduler.add_job(prompt, trigger=CronTrigger(hour=0,minute=0,timezone="Europe/Samara"))
-# scheduler.start()
+# f
  
 
 if __name__ == "__main__":
