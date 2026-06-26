@@ -53,10 +53,10 @@ class MasterFunctions:
             if not schedule:
                 raise ScheduleConflictError()
             
-            schedule.start = payload.start_time
-            schedule.end = payload.end_time
-            schedule.start_of_lunch = payload.start_of_lunch
-            schedule.end_of_lunch = payload.end_of_lunch
+            schedule.start = payload.start_time# type: ignore
+            schedule.end = payload.end_time# type: ignore
+            schedule.start_of_lunch = payload.start_of_lunch# type: ignore
+            schedule.end_of_lunch = payload.end_of_lunch# type: ignore
 
             self.session.commit()
             self.session.refresh(schedule)
@@ -145,11 +145,11 @@ class MasterFunctions:
             if not book:
                 logging.warning(f"запись с id {book_id} не найдена")
                 raise ValueError("Запись не найдена")
-            if book.id_master != master_id:
+            if book.id_master != master_id:# type: ignore
                 logging.warning(f"мастер {master_id} не является владельцем записи {book_id}")
                 raise PermissionError("у вас нет прав на изменение этой записи")
             old_status = book.status
-            book.status = status
+            book.status = status# type: ignore
 
             self.session.commit()
             self.session.refresh(book)
@@ -164,8 +164,8 @@ class MasterFunctions:
             service_for_update = self.session.query(MastersServices).filter(MastersServices.id_master == master_id, MastersServices.id_service == payload.id_service).first()
             if service_for_update is None:
                 raise HTTPException(status_code=404, detail="услуга не найдена")
-            service_for_update.added_value = payload.added_value
-            service_for_update.time = payload.time
+            service_for_update.added_value = payload.added_value# type: ignore
+            service_for_update.time = payload.time# type: ignore
             self.session.commit()
             self.session.refresh(service_for_update)
             logging.info(f"услуга: {payload.id_service} обновлена")
@@ -180,7 +180,7 @@ class MasterFunctions:
             if not service_for_delete:
                 raise HTTPException(status_code=404, detail="Услуга не найдена у данного мастера")
             
-            service_for_delete.status = new_status
+            service_for_delete.status = new_status# type: ignore
             self.session.commit()
             self.session.refresh(service_for_delete)
 

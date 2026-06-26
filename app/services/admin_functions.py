@@ -115,9 +115,9 @@ class AdminFunctions:
             if service_for_update is None or False:
                 raise HTTPException(status_code=404, detail="услуга не найдена")
             
-            service_for_update.name = payload.name
-            service_for_update.price = payload.price,
-            service_for_update.lead_time = payload.lead_time
+            service_for_update.name = payload.name# type: ignore
+            service_for_update.price = payload.price,# type: ignore
+            service_for_update.lead_time = payload.lead_time# type: ignore
 
             self.session.commit()
             self.session.refresh(service_for_update)
@@ -137,7 +137,7 @@ class AdminFunctions:
             service_for_delete = self.session.query(Services).filter(Services.id == service_id).first()
             if service_for_delete is None:
                 raise ServiceNotFoundError
-            service_for_delete.status = status
+            service_for_delete.status = status# type: ignore
             self.session.commit()
             self.session.refresh(service_for_delete)
         except Exception as e:

@@ -9,8 +9,12 @@ from app.core.get_db import get_database
 from app.core.log import configure_logging
 from app.models.masters import Master
 from app.schemas.admin import Login
+import os
+from dotenv import load_dotenv
+load_dotenv()
+secret = os.getenv("JWT_SECRET_KEY")
 config = AuthXConfig(
-    JWT_SECRET_KEY="secretkey1234567890",
+    JWT_SECRET_KEY=secret,
     JWT_ACCESS_COOKIE_NAME="access_token",
     JWT_TOKEN_LOCATION=["cookies"],
     JWT_ACCESS_TOKEN_EXPIRES=3600, #type: ignore

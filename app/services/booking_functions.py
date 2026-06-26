@@ -174,8 +174,8 @@ class BookingFunctions:
             email_data = EmailSchema(email=[payload.email],
                                      date_time=payload.date_time,
                                      user_name=payload.name,
-                                     master_name=f"{master_name_surnamee.name} {master_name_surnamee.surname}",
-                                     service_name=service_name.name,
+                                     master_name=f"{master_name_surnamee.name} {master_name_surnamee.surname}",# type: ignore
+                                     service_name=service_name.name,# type: ignore
                                      )
             background_tasks.add_task(asyncio.run, email_send(email_data))
             return new_booking

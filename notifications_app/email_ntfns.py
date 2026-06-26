@@ -2,8 +2,12 @@ from datetime import datetime
 
 from starlette.responses import JSONResponse
 from fastapi_mail import FastMail, MessageSchema, ConnectionConfig, MessageType
-from pydantic import EmailStr, BaseModel
+from pydantic import EmailStr, BaseModel, SecretStr
 from typing import List
+
+import os
+from dotenv import load_dotenv
+
 
 
 class EmailSchema(BaseModel):
@@ -12,11 +16,14 @@ class EmailSchema(BaseModel):
     user_name: str
     master_name: str
     service_name: str
-
+load_dotenv()
+password = os.getenv("MAIL_PASSWORD")
+mail_username = os.getenv("MAIL_USERNAME")
+mail_password_secret = SecretStr(password) # type: ignore
 conf = ConnectionConfig(
-    MAIL_USERNAME = "test.example90@mail.ru",      
-    MAIL_PASSWORD = "", 
-    MAIL_FROM = "test.example90@mail.ru",
+    MAIL_USERNAME = mail_username,       # type: ignore
+    MAIL_PASSWORD = mail_password_secret, 
+    MAIL_FROM = mail_username, # type: ignore
     MAIL_PORT = 587,
     MAIL_SERVER = "smtp.mail.ru",
     MAIL_FROM_NAME = "barbershop",
@@ -784,7 +791,7 @@ async def email_send(email: EmailSchema) -> JSONResponse:
 
     message = MessageSchema(
         subject="ПАРИКМАХЕРСКАЯ",
-        recipients=email.dict().get("email"),
+        recipients=email.dict().get("email"), # type: ignore
         body=html,
         subtype=MessageType.html)
 
