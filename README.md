@@ -1,9 +1,13 @@
 # Система бронирования для парикмахерской
 
+<div align="center">
+
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.136-009688?logo=fastapi)
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-✓-316192?logo=postgresql)
 ![JWT](https://img.shields.io/badge/Auth-JWT-black?logo=jsonwebtokens)
+
+</div>
 
 ## О проекте
 
