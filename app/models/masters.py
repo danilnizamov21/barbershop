@@ -10,6 +10,7 @@ class Master(Base):
     hash_password = Column(String, nullable=False)
     role = Column(Integer, default=0) # 0 парикмахер, 1 админ
     status = Column(Integer, default=1) #статус активности парикмахера
+    avatar = Column(Integer, ForeignKey('photos.id'), nullable=True)
     
     master_service = relationship("MastersServices", backref="masters", cascade="all, delete-orphan")
     schedules = relationship("Schedules", backref="masters", cascade="all, delete-orphan")
