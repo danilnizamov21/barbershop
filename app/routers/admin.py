@@ -65,7 +65,7 @@ def save_photos(uploadfile:UploadFile,admin_functions: AdminFunctions = Depends(
         user_id = int(user_data.sub)
         photo_id =admin_functions.save_photos(user_id, uploadfile)
     
-        if photo_id:
+        if photo_id: # type: ignore
             return {"id": photo_id, "message": "Загружено"}
     except Exception as e:
         return None
@@ -77,6 +77,6 @@ def get_all_photos(service: AdminFunctions=Depends()):
     except:
         return None
 
-@router.get("/get_tokens")
-def get_tokens(date: datetime, ns: NotificationService = Depends()):
-    return ns.get_books(date)
+# @router.get("/get_tokens")
+# def get_tokens(date: datetime, ns: NotificationService = Depends()):
+#     return ns.get_books(date)

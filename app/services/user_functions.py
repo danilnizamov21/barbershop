@@ -6,6 +6,7 @@ from fastapi import Depends,HTTPException
 from app.core.get_db import get_database
 from app.models.books import Books
 from app.models.comments import Comments
+from app.models.photos import Photos
 from app.models.users import Users
 
 utc_now = datetime.now(pytz.UTC)
@@ -50,3 +51,19 @@ class UserFunctions:
             return result
         except Exception as e:
             return {"message":"error"}
+        
+    def get_avatars(self):
+        try:
+            photos = self.session.query(Photos).filter(Photos.purpose == "avatar").all()
+            
+            return photos
+        except Exception as e:
+            return []
+        
+    def get_porfolio(self):
+        try:
+            photos = self.session.query(Photos).filter(Photos.purpose == "portfolio").all()
+            
+            return photos
+        except Exception as e:
+            return []

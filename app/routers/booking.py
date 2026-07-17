@@ -4,6 +4,8 @@ from app.models.books import Books
 from app.services.booking_functions import BookingFunctions, SchedulesFunctions
 from app.schemas.book import Create_Book
 from sqlalchemy.orm import Session
+
+from app.services.user_functions import UserFunctions
 router = APIRouter()
 
 @router.get("/get_all_services")
@@ -43,3 +45,10 @@ def book(payload: Create_Book,background_tasks: BackgroundTasks, bf:BookingFunct
 def get_free_slots(id_master: int,date:str, id_service: int, weekday: str, sf: SchedulesFunctions = Depends()):
     return sf.get_free_slots(id_master, date, id_service, weekday)  
 
+@router.get("/get_avatars")
+def get_avatars(bf: UserFunctions = Depends()):
+    return bf.get_avatars()
+
+@router.get("/get_portfolio")
+def get_portfolio(bf: UserFunctions = Depends()):
+    return bf.get_porfolio()
