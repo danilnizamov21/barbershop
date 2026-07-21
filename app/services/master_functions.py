@@ -191,6 +191,7 @@ class MasterFunctions:
             logging.critical(f"Не получилось изменить статус услуги - Мастер:{master_id} Услуга:{id_service} Стаус{new_status} Ошибка:{e}")
             self.session.rollback()
             raise DatabaseError
+
             
     
     

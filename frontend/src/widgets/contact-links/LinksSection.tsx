@@ -1,7 +1,5 @@
-import Button from '../../shared/ui/Button'
 import BookingCta from '../booking-cta/BookingCta'
 import ContactLinkList from './ContactLinkList'
-import { useNavigate } from 'react-router'
 
 
 
