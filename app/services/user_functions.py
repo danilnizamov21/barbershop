@@ -8,6 +8,7 @@ from app.models.books import Books
 from app.models.comments import Comments
 from app.models.photos import Photos
 from app.models.users import Users
+from app.models.masters import Master
 
 utc_now = datetime.now(pytz.UTC)
 ulyanovsk_time = utc_now + timedelta(hours=4)  # UTC+4
@@ -66,4 +67,14 @@ class UserFunctions:
             
             return photos
         except Exception as e:
-            return []
+            raise HTTPException(status_code=400, detail="Portfolio is None")
+            return None
+    def get_master_avatar(self, master_id: int) -> str:
+        try: 
+            master_avatar_id = self.session.query(Master).where(Master.id == master_id).first()
+            photo_id = master_avatar_id.avatar # type: ignore
+            get_photo = self.session.query(Photos).where(Photos.id == photo_id).first()
+            return get_photo
+        except Exception as e:
+            
+            raise

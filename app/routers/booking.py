@@ -52,3 +52,8 @@ def get_avatars(bf: UserFunctions = Depends()):
 @router.get("/get_portfolio")
 def get_portfolio(bf: UserFunctions = Depends()):
     return bf.get_porfolio()
+
+@router.get("/get_avatar_master")
+def get_master_avatar(master_id: int,bf: UserFunctions = Depends()):
+    return bf.get_master_avatar(master_id=master_id)
+
