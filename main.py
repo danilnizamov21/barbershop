@@ -16,7 +16,7 @@ from app.models.masters_service import MastersServices
 from app.models.books import Books
 from app.models.schedules import Schedules
 from app.services.notification_service import NotificationService
-
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.jobs.scheduler import start_scheduler, stop_scheduler
 
@@ -41,7 +41,13 @@ app.include_router(master,prefix="/master",tags=["Master"])
 app.include_router(auth,prefix="/auth",tags=["Auth"])
 app.include_router(admin,prefix="/admin",tags=["Admin"])
 app.include_router(comment,prefix="/comments",tags=["Comment"])
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # f
  

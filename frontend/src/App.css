@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Axiforma';
+  src: url('../fonts/AxiformaHeavy.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HelveticaLight';
+  src: url('../fonts/Helvetica-Light.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HelveticaRegular';
+  src: url('../fonts/Helvetica-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'InterRegular';
+  src: url('../fonts/Inter-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'InterLight';
+  src: url('../fonts/Inter-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GothamProLight';
+  src: url('../fonts/GothamPro-Light.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-axiforma: 'Axiforma', sans-serif;
+
+  --color-gray: #EEEEEE;
+  --color-textgray: #676767;
+  --color-textblack: #141414;
+  --color-buttonblue: #6B9EBD;
+  --color-buttongray: rgba(217, 217, 217, 1);
+  --color-selectionmenublue: rgba(128, 166, 189, 1);
+  
+  --font-helveticalight: 'HelveticaLight', sans-serif;
+  --font-helveticaregular: 'HelveticaRegular', sans-serif;
+  --font-interregular: 'InterRegular', sans-serif;
+  --font-interlight: 'InterLight', sans-serif;
+  --font-gothamprolight: 'GothamProLight', sans-serif;
+}
+
+
+
